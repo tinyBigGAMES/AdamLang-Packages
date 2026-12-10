@@ -29,6 +29,10 @@ exactly the same code.
 
 ## Packages
 
+`index.toml` lists every package and release; `adam package search <text>` reads it, and
+`adam package add <name>[@<version>]` takes a release's url and hash from it. The table below
+follows it.
+
 | Package | Version | What it does | License |
 |---|---|---|---|
 | *none yet* | | | |
