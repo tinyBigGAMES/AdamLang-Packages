@@ -30,12 +30,15 @@ exactly the same code.
 ## Packages
 
 `index.toml` lists every package and release; `adam package search <text>` reads it, and
-`adam package add <name>[@<version>]` takes a release's url and hash from it. The table below
-follows it.
+`adam package add <name>[@<version>]` takes a release's url and hash from it. The table below is
+made from it by `python .github/scripts/readme_table.py` (each package's newest release and the
+license its `project.toml` names); a pull request whose table differs fails its check.
 
-| Package | Version | What it does | License |
-|---|---|---|---|
-| *none yet* | | | |
+<!-- packages:begin (made by .github/scripts/readme_table.py from index.toml) -->
+| Package | Version | Wraps | What it does | License |
+|---|---|---|---|---|
+| *none yet* | | | | |
+<!-- packages:end -->
 
 ## Contributing
 

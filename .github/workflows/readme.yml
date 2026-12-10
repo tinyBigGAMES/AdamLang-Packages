@@ -1,0 +1,42 @@
+# Adam(tm) Programming Language - AdamLang-Packages
+# Copyright (c) 2026-present tinyBigGAMES(tm) LLC. All Rights Reserved.
+# SPDX-License-Identifier: MPL-2.0
+# ---
+# readme: README.md's package table must be what readme_table.py makes from
+# index.toml (each package's newest release, the library it wraps, its
+# description, the license its project.toml names). Fails when they differ, so
+# the README never lists what `adam package search` does not, and the reverse.
+# Needs no adam: Python alone, read-only.
+
+name: readme
+
+on:
+  pull_request:
+    paths:
+      - "README.md"
+      - "index.toml"
+      - "packages/*/project.toml"
+      - ".github/scripts/readme_table.py"
+      - ".github/workflows/readme.yml"
+  push:
+    branches: [main]
+    paths:
+      - "README.md"
+      - "index.toml"
+      - "packages/*/project.toml"
+      - ".github/scripts/readme_table.py"
+      - ".github/workflows/readme.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  table:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: README.md's package table matches index.toml
+        run: python .github/scripts/readme_table.py --check
