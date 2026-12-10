@@ -4,8 +4,10 @@
 # ---
 # readme_table.py [--check] [--root <dir>]: writes README.md's package table from
 # index.toml, so the README always says what `adam package search` finds. One row
-# per [[package]], sorted by name: the package (linked to its folder), its newest
-# release (SemVer order), the library it wraps with that release's library_version,
+# per [[package]], sorted by name: the package (linked to its folder), the release
+# `adam package add <name>` takes (its newest full release in SemVer order; a package
+# with pre-releases only shows its newest pre-release, as adam package search does),
+# the library it wraps with that release's library_version,
 # its description, and the license its packages/<name>/project.toml names
 # ([package] license). The table sits between the README's two marker lines.
 # --check writes nothing: exit 1 when the README's table differs (the diff is
@@ -117,7 +119,10 @@ def table_rows(root: Path) -> list:
                 raise Finding(f"{index_path}: {name} {text}: url must be https://")
             if not HASH.match(str(version.get("hash", ""))):
                 raise Finding(f"{index_path}: {name} {text}: hash is not adam-tree-v1:<64 hex>")
-        newest = max(versions, key=lambda version: semver_key(str(version["version"])))
+        # The release a name alone takes: the newest full one (a pre-release only by name);
+        # with pre-releases only, the newest of them, as adam package search shows it
+        full = [version for version in versions if semver_key(str(version["version"]))[3] == (1,)]
+        newest = max(full or versions, key=lambda version: semver_key(str(version["version"])))
 
         if library:
             library_version = str(newest.get("library_version", "")).strip()
