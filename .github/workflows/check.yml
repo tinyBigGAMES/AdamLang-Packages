@@ -1,0 +1,127 @@
+# Adam(tm) Programming Language - AdamLang-Packages
+# Copyright (c) 2026-present tinyBigGAMES(tm) LLC. All Rights Reserved.
+# SPDX-License-Identifier: MPL-2.0
+# ---
+# check: every pull request touching packages/** checks each package it changes,
+# on Windows and Linux, with the official Adam release (sha256 + minisign checked):
+# the repo's rules (check_package.py), adam check of every unit, the package's
+# test program built and run (its exit code = failed tests), and two exports that
+# must give the same hash. Branch protection on main requires the "packages" jobs.
+# Fork pull requests run read-only with no secrets: never pull_request_target.
+
+name: check
+
+on:
+  pull_request:
+    paths:
+      - "packages/**"
+
+permissions:
+  contents: read
+
+jobs:
+  # The release zips fetched and checked once, handed to the runners as artifacts
+  adam:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/fetch-adam
+        with:
+          triple: x86_64-windows-gnu
+          folder: adam-windows
+      - uses: ./.github/actions/fetch-adam
+        with:
+          triple: x86_64-linux-gnu
+          folder: adam-linux
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adam-windows
+          path: adam-windows
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adam-linux
+          path: adam-linux
+
+  # The package folders the pull request changes
+  changed:
+    runs-on: ubuntu-latest
+    outputs:
+      names: ${{ steps.list.outputs.names }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: list
+        shell: bash
+        run: |
+          set -euo pipefail
+          names="$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" -- packages/ \
+            | cut -d/ -f2 | sort -u | while read -r name; do
+                if [ -d "packages/$name" ]; then echo "$name"; fi
+              done | tr '\n' ' ')"
+          echo "changed: ${names:-none}"
+          echo "names=$names" >> "$GITHUB_OUTPUT"
+
+  packages:
+    needs: [adam, changed]
+    if: needs.changed.outputs.names != ''
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            adam: adam-windows
+            exe: adam.exe
+          - os: ubuntu-latest
+            adam: adam-linux
+            exe: adam
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.adam }}
+          path: adam
+      - name: check each changed package
+        env:
+          NAMES: ${{ needs.changed.outputs.names }}
+        run: |
+          set -euo pipefail
+          adam="$PWD/adam/bin/${{ matrix.exe }}"
+          chmod +x "$adam" || true
+          out="$RUNNER_TEMP/out"
+          failed=0
+          for name in $NAMES; do
+            folder="packages/$name"
+            echo "::group::$name"
+            if ! python .github/scripts/check_package.py "$folder" > "$RUNNER_TEMP/rules.txt"; then
+              grep -v '^UNIT \|^TESTS ' "$RUNNER_TEMP/rules.txt"
+              echo "::error::$name: the repo's rules"; failed=1; echo "::endgroup::"; continue
+            fi
+            ok=1
+            while read -r unit; do
+              "$adam" check --no-banner "$unit" || { echo "::error::$name: adam check $unit"; ok=0; }
+            done < <(sed -n 's/^UNIT //p' "$RUNNER_TEMP/rules.txt")
+            tests="$(sed -n 's/^TESTS //p' "$RUNNER_TEMP/rules.txt")"
+            "$adam" build --no-banner "$tests" -o "$out/$name" -r \
+              || { echo "::error::$name: its tests"; ok=0; }
+            rm -f "$RUNNER_TEMP/one.txt" "$RUNNER_TEMP/two.txt"
+            "$adam" package export --no-banner --project "$folder" -o "$out/$name/one" > "$RUNNER_TEMP/one.txt" \
+              && "$adam" package export --no-banner --project "$folder" -o "$out/$name/two" > "$RUNNER_TEMP/two.txt" \
+              || { echo "::error::$name: adam package export"; ok=0; }
+            cat "$RUNNER_TEMP/one.txt" 2>/dev/null || true
+            one="$(grep '^hash ' "$RUNNER_TEMP/one.txt" 2>/dev/null || true)"
+            two="$(grep '^hash ' "$RUNNER_TEMP/two.txt" 2>/dev/null || true)"
+            if [ -z "$one" ] || [ "$one" != "$two" ]; then
+              echo "::error::$name: two exports give different hashes ('$one', '$two')"; ok=0
+            fi
+            if [ "$ok" = 0 ]; then failed=1; fi
+            echo "::endgroup::"
+          done
+          exit "$failed"

@@ -1,0 +1,82 @@
+# Adam(tm) Programming Language - AdamLang-Packages
+# Copyright (c) 2026-present tinyBigGAMES(tm) LLC. All Rights Reserved.
+# SPDX-License-Identifier: MPL-2.0
+# ---
+# release: a maintainer's tag <name>-<version> (packages/<name> at that version)
+# exports the package with the official Adam release (sha256 + minisign checked)
+# and attaches <name>-<version>.zip to the GitHub release of that tag, made when
+# missing, its notes giving the url and hash a dependency pins. A zip already on
+# the release is never replaced: a published package does not change.
+
+name: release
+
+on:
+  push:
+    tags:
+      - "*-*"
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: ./.github/actions/fetch-adam
+        with:
+          triple: x86_64-linux-gnu
+          folder: adam
+      - id: package
+        name: the package this tag names
+        shell: bash
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import os, sys, tomllib
+          from pathlib import Path
+          tag = os.environ["TAG"]
+          for folder in sorted(Path("packages").iterdir()):
+              manifest = folder / "project.toml"
+              if not manifest.is_file():
+                  continue
+              project = tomllib.loads(manifest.read_text(encoding="utf-8")).get("project", {})
+              if tag == f"{project.get('name')}-{project.get('version')}" and folder.name == project.get("name"):
+                  print(f"folder={folder.as_posix()}")
+                  print(f"zip={tag}.zip")
+                  sys.exit(0)
+          print(f"no packages/<name> is at {tag} (name and version from project.toml)", file=sys.stderr)
+          sys.exit(1)
+          PY
+      - name: export and attach
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          python .github/scripts/check_package.py "${{ steps.package.outputs.folder }}" > /dev/null
+          out="$RUNNER_TEMP/export"
+          adam/bin/adam package export --no-banner --project "${{ steps.package.outputs.folder }}" -o "$out" \
+            | tee "$RUNNER_TEMP/export.txt"
+          zip="$out/${{ steps.package.outputs.zip }}"
+          test -f "$zip"
+          hash="$(sed -n 's/^hash //p' "$RUNNER_TEMP/export.txt")"
+          test -n "$hash"
+          url="https://github.com/${{ github.repository }}/releases/download/$TAG/${{ steps.package.outputs.zip }}"
+          if ! gh release view "$TAG" > /dev/null 2>&1; then
+            printf '```toml\nurl = "%s"\nhash = "%s"\n```\n' "$url" "$hash" > "$RUNNER_TEMP/notes.md"
+            gh release create "$TAG" --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md" --verify-tag
+          fi
+          if gh release view "$TAG" --json assets --jq '.assets[].name' | grep -qx "${{ steps.package.outputs.zip }}"; then
+            echo "::error::$TAG already holds ${{ steps.package.outputs.zip }}: a published package is never replaced"
+            exit 1
+          fi
+          gh release upload "$TAG" "$zip"
+          echo "url  $url"
+          echo "hash $hash"

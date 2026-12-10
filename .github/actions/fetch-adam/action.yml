@@ -1,0 +1,63 @@
+# Adam(tm) Programming Language - AdamLang-Packages
+# Copyright (c) 2026-present tinyBigGAMES(tm) LLC. All Rights Reserved.
+# SPDX-License-Identifier: MPL-2.0
+# ---
+# fetch-adam: the official Adam release zip for one target, its sha256 and its
+# minisign signature checked against Adam's public key, unpacked into a folder.
+# Runs on ubuntu (minisign from apt). A zip that fails either check stops the job.
+
+name: fetch-adam
+description: Fetch the official Adam release for a target, check its sha256 and minisign signature, unpack it
+
+inputs:
+  triple:
+    description: x86_64-windows-gnu or x86_64-linux-gnu
+    required: true
+  version:
+    description: the release tag (no v); empty = the latest release of tinyBigGAMES/AdamLang
+    required: false
+    default: ""
+  folder:
+    description: where the release is unpacked
+    required: true
+
+outputs:
+  version:
+    description: the release tag that was fetched
+    value: ${{ steps.fetch.outputs.version }}
+
+runs:
+  using: composite
+  steps:
+    - id: fetch
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        # Adam's release signing key (release notes, File Integrity)
+        ADAM_PUBLIC_KEY: RWSLGfwSOWByrazkUwTzwlJ3rozKvaSnr3KT2aS/hSPDSLzUTPgj/m2X
+      run: |
+        set -euo pipefail
+        version="${{ inputs.version }}"
+        if [ -z "$version" ]; then
+          version="$(gh api repos/tinyBigGAMES/AdamLang/releases/latest --jq .tag_name)"
+        fi
+        case "${{ inputs.triple }}" in
+          x86_64-windows-gnu) zip="Adam-${version}-x86_64-windows.zip" ;;
+          x86_64-linux-gnu)   zip="Adam-${version}-x86_64-linux.zip" ;;
+          *) echo "unknown triple '${{ inputs.triple }}'"; exit 1 ;;
+        esac
+        if ! command -v minisign >/dev/null; then
+          sudo apt-get update -q && sudo apt-get install -y -q minisign
+        fi
+        work="$(mktemp -d)"
+        gh release download "$version" -R tinyBigGAMES/AdamLang -D "$work" \
+          -p "$zip" -p "$zip.sha256" -p "$zip.minisig"
+        (cd "$work" && sha256sum -c "$zip.sha256")
+        minisign -Vm "$work/$zip" -P "$ADAM_PUBLIC_KEY"
+        mkdir -p "${{ inputs.folder }}"
+        unzip -q "$work/$zip" -d "${{ inputs.folder }}"
+        # A zip keeps no Unix mode bits
+        if [ -f "${{ inputs.folder }}/bin/adam" ]; then
+          chmod +x "${{ inputs.folder }}/bin/adam" "${{ inputs.folder }}/bin/adamtest"
+        fi
+        echo "version=$version" >> "$GITHUB_OUTPUT"
