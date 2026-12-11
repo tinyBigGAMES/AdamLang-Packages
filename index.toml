@@ -4,7 +4,8 @@
 # One [[package]] per package (name = its [project] name, description, and
 # library when it wraps one), one [[package.version]] per release (version,
 # library_version of the wrapped library, url of the release zip, hash as
-# `adam package export` printed it). A maintainer adds the release here once
-# the release workflow has attached its zip.
+# `adam package export` printed it). Never edited by hand: the release
+# workflow adds each release (.github/scripts/index_add.py) once its zip is
+# attached, from the package's project.toml.
 
 format = 1

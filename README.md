@@ -29,8 +29,9 @@ exactly the same code.
 
 ## Packages
 
-`index.toml` lists every package and release; `adam package search <text>` reads it, and
-`adam package add <name>[@<version>]` takes a release's url and hash from it. The table below is
+`index.toml` lists every package and release, each added by the release workflow (never by
+hand); `adam package search <text>` reads it, and `adam package add <name>[@<version>]` takes a
+release's url and hash from it. The table below is
 made from it by `python .github/scripts/readme_table.py` (each package's newest release and the
 license its `project.toml` names); a pull request whose table differs fails its check.
 
@@ -46,6 +47,9 @@ Add a package by pull request into `packages/<name>/`. Every package:
 
 - uses an open-source license that allows redistribution, named in its `project.toml`
   (`license`) and in a `LICENSE` file in its folder;
+- says what it does in one line, `description` in its `[package]` table (with `library` and
+  `library_version` when it wraps a library): the index, the table above and
+  `adam package search` show it;
 - names its units with its own prefix (its `[project]` name), so two packages never clash.
 - ships a test program `tests/<name>_tests.adam` with `@unitTestMode on;`, its test blocks
   proving the package (its exit code is the number of failed tests).
@@ -54,6 +58,7 @@ Every pull request is checked on Windows and Linux with the official Adam releas
 minisign signature checked first): the rules above, `adam check` of every unit, the test program
 built and run, and two exports that must give the same hash. A maintainer then tags
 `<name>-<version>`, and the release workflow exports the zip and attaches it to that release,
-with the url and hash a dependency pins. A published zip is never replaced.
+with the url and hash a dependency pins, then adds the release to `index.toml` and the table
+above on `main`. A published zip is never replaced.
 
 The repo itself (this README, the index) is under the Mozilla Public License 2.0.

@@ -5,7 +5,8 @@
 # check_package.py <packages/name>: the repo's own rules for one package, the ones
 # adam itself does not check (adam check, the tests and export run in the workflow):
 #   - project.toml has [project] name and version and a [package] table with a
-#     non-empty license; the folder is named for the project
+#     non-empty license and description (the index, the README table and adam
+#     package search show it); the folder is named for the project
 #   - a LICENSE file sits beside project.toml
 #   - every unit under exports.unit_paths is named with the project's prefix
 #     (<name> or <name>.<more>), so two packages never clash
@@ -46,6 +47,8 @@ def main() -> int:
         package = {}
     if not str(package.get("license", "")).strip():
         findings.append(f"{manifest_path}: [package] has no license")
+    if not str(package.get("description", "")).strip():
+        findings.append(f"{manifest_path}: [package] has no description")
     if name and folder.name != name:
         findings.append(f"{folder}: the folder is not named for the project '{name}'")
     if not (folder / "LICENSE").is_file():
