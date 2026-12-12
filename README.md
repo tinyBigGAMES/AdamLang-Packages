@@ -1,3 +1,13 @@
+<p align="center">
+  <img src="media/logo.jpg" alt="Adam">
+</p>
+
+<p align="center">
+  <a href="https://discord.gg/Wb6z8Wam7p"><img src="https://img.shields.io/discord/1457450179254026250?style=for-the-badge&amp;logo=discord&amp;label=Discord" alt="Discord"></a>
+  <a href="https://bsky.app/profile/tinybiggames.com"><img src="https://img.shields.io/badge/Bluesky-tinyBigGAMES-blue?style=for-the-badge&amp;logo=bluesky" alt="Follow on Bluesky"></a>
+  <a href="https://www.facebook.com/groups/adamlang"><img src="https://img.shields.io/badge/Facebook-AdamLang-1877F2?style=for-the-badge&amp;logo=facebook&amp;logoColor=white" alt="Join the Facebook group"></a>
+</p>
+
 # AdamLang-Packages
 
 The package index for the [Adam programming language](https://adamlang.org): `index.toml`
