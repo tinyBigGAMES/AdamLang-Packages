@@ -1,23 +1,2 @@
-# Build output: adam build / adam check / adam package export
-output/
-*.exe
-*.dll
-*.pdb
-*.so
-*.a
-*.lib
-*.acu
-*.rez
-
-# Release zips: made by adam package export, attached to GitHub releases, never committed
-*.zip
-*.sha256
-*.minisig
-
-# Editors and OS junk
-.vscode/
-.idea/
-*.swp
-Thumbs.db
-desktop.ini
-.DS_Store
+# Python's bytecode cache, written when a script imports .github/scripts/pkgindex.py
+__pycache__/
