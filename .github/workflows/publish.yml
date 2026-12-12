@@ -1,0 +1,123 @@
+# Adam(tm) Programming Language - AdamLang-Packages
+# Copyright (c) 2026-present tinyBigGAMES(tm) LLC. All Rights Reserved.
+# SPDX-License-Identifier: MPL-2.0
+# ---
+# publish: once a checked pull request's index.toml is on main, every release whose url is
+# not yet its zip on this repo (index_publish.py pending) is copied here: the zip fetched
+# from where its author hosts it, its hash proven again by the official Adam release
+# (`adam package add <url> --hash <hash>`), an official release's .minisig verified with
+# Adam's release key, then both attached to the release <name>-<version> (made on main when
+# missing). A zip already on that release is never replaced: it must be the same files (its
+# hash proven) or the job fails. Then the index's url (and signature) point at the copy here
+# (index_publish.py set) and README.md's table is made again (also after a merge that adds
+# no release), committed and pushed to main.
+# The same hash holds before and after: a project pinning the first url keeps working.
+
+name: publish
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.toml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# one index commit at a time: two merges together never race for main
+concurrency:
+  group: package-index
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: ./.github/actions/fetch-adam
+        with:
+          triple: x86_64-linux-gnu
+          folder: adam
+      - name: copy each release here and point the index at it
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # Adam's release signing key (Adam's release notes, File Integrity)
+          ADAM_PUBLIC_KEY: RWSLGfwSOWByrazkUwTzwlJ3rozKvaSnr3KT2aS/hSPDSLzUTPgj/m2X
+        run: |
+          set -euo pipefail
+          sudo apt-get update -q && sudo apt-get install -y -q minisign
+          adam="$PWD/adam/bin/adam"
+          export ADAM_CACHE_DIR="$RUNNER_TEMP/cache"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python .github/scripts/index_publish.py pending | python -c 'import json, sys
+          for r in json.load(sys.stdin):
+              print(r["name"], r["version"], r["url"], r["hash"], r["signature"] or "-")' \
+            > "$RUNNER_TEMP/pending.txt"
+          touch "$RUNNER_TEMP/hosted.txt"
+          while read -r name version url hash signature; do
+            tag="$name-$version"
+            zip="$tag.zip"
+            work="$RUNNER_TEMP/work/$tag"
+            mkdir -p "$work"
+            # The hash proven by adam, as a user's project fetches it
+            (cd "$work" && "$adam" init publishapp exe --no-banner > /dev/null)
+            "$adam" package add "$url" --hash "$hash" --as pkg --project "$work/publishapp" \
+              --no-banner
+            curl -fsSL --max-filesize 1073741824 -o "$work/$zip" "$url"
+            files=("$work/$zip")
+            if [ "$signature" != "-" ]; then
+              curl -fsSL --max-filesize 65536 -o "$work/$zip.minisig" "$signature"
+              minisign -Vm "$work/$zip" -P "$ADAM_PUBLIC_KEY"
+              files+=("$work/$zip.minisig")
+            fi
+            if ! gh release view "$tag" > /dev/null 2>&1; then
+              printf '```toml\nurl = "%s"\nhash = "%s"\n```\n' \
+                "https://github.com/${{ github.repository }}/releases/download/$tag/$zip" "$hash" \
+                > "$work/notes.md"
+              gh release create "$tag" --title "$tag" --notes-file "$work/notes.md" \
+                --target "${{ github.sha }}"
+            fi
+            if gh release view "$tag" --json assets --jq '.assets[].name' | grep -qx "$zip"; then
+              # Already here (never replaced): it must hold the same files
+              hosted="https://github.com/${{ github.repository }}/releases/download/$tag/$zip"
+              "$adam" package add "$hosted" --hash "$hash" --as hosted \
+                --project "$work/publishapp" --no-banner \
+                || { echo "::error::$tag already holds $zip with other files"; exit 1; }
+            else
+              gh release upload "$tag" "${files[@]}"
+            fi
+            echo "$name $version" >> "$RUNNER_TEMP/hosted.txt"
+          done < "$RUNNER_TEMP/pending.txt"
+          # The index pointed at the copies on main as it is now (main may have moved)
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git checkout -B main origin/main
+            git reset --hard origin/main
+            while read -r name version; do
+              python .github/scripts/index_publish.py set "$name" "$version"
+            done < "$RUNNER_TEMP/hosted.txt"
+            python .github/scripts/readme_table.py
+            git add -- index.toml README.md
+            if git diff --cached --quiet; then
+              echo "every release is hosted here and the README table is current"
+              exit 0
+            fi
+            if [ -s "$RUNNER_TEMP/hosted.txt" ]; then
+              git commit -m "index: publish $(tr '\n' ' ' < "$RUNNER_TEMP/hosted.txt" | sed 's/ $//')"
+            else
+              git commit -m "readme: package table from index.toml"
+            fi
+            if git push origin main; then
+              exit 0
+            fi
+            echo "main moved while publishing (attempt $attempt): trying again"
+            sleep 5
+          done
+          echo "::error::the releases are hosted but index.toml could not be pushed: main kept moving"
+          exit 1

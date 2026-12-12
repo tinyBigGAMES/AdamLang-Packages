@@ -1,0 +1,5 @@
+# AdamLang-Packages maintainers: the GitHub logins that may set official, change an
+# owner, take a release down and change the repo's own files (index_check.py reads
+# main's copy). One login per line.
+
+jarroddavis68

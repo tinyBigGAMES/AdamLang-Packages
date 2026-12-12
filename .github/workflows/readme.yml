@@ -4,8 +4,10 @@
 # ---
 # readme: README.md's package table must be what readme_table.py makes from
 # index.toml (each package's newest release, the library it wraps, its
-# description, the license its project.toml names). Fails when they differ, so
+# description, its owner, its license). Fails when they differ, so
 # the README never lists what `adam package search` does not, and the reverse.
+# A pull request changing index.toml alone leaves the table to publish.yml, which
+# writes it on main after each merge; this check catches a table edited by hand.
 # Needs no adam: Python alone, read-only.
 
 name: readme
@@ -14,17 +16,15 @@ on:
   pull_request:
     paths:
       - "README.md"
-      - "index.toml"
-      - "packages/*/project.toml"
       - ".github/scripts/readme_table.py"
+      - ".github/scripts/pkgindex.py"
       - ".github/workflows/readme.yml"
   push:
     branches: [main]
     paths:
       - "README.md"
-      - "index.toml"
-      - "packages/*/project.toml"
       - ".github/scripts/readme_table.py"
+      - ".github/scripts/pkgindex.py"
       - ".github/workflows/readme.yml"
 
 permissions:

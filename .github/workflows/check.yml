@@ -2,26 +2,63 @@
 # Copyright (c) 2026-present tinyBigGAMES(tm) LLC. All Rights Reserved.
 # SPDX-License-Identifier: MPL-2.0
 # ---
-# check: every pull request touching packages/** checks each package it changes,
-# on Windows and Linux, with the official Adam release (sha256 + minisign checked):
-# the repo's rules (check_package.py), adam check of every unit, the package's
-# test program built and run (its exit code = failed tests), and two exports that
-# must give the same hash. Branch protection on main requires the "packages" jobs.
+# check: every pull request. This repo holds the index only; a package's files and binaries
+# live in its release zip (adam package export), hosted anywhere while the pull request is
+# open and copied onto this repo's release <name>-<version> on merge (publish.yml).
+#   entries  index_check.py: the index's rules, and who may change what (main's MAINTAINERS;
+#            owner, official, published releases never changed); the added releases
+#   zips     each added release, on Windows and Linux, with the official Adam release (its
+#            sha256 and minisign signature checked): fetched by `adam package add <url>
+#            --hash <hash>` as a user's project would (size limits, safe unpack, the hash
+#            proven), its files checked against the repo's rules and its index entry
+#            (check_package.py: tests and libraries in the zip), adam check of every unit,
+#            its test program built and run from the zip; an official release's signature
+#            verified with Adam's release key
 # Fork pull requests run read-only with no secrets: never pull_request_target.
 
 name: check
 
 on:
   pull_request:
-    paths:
-      - "packages/**"
 
 permissions:
   contents: read
 
 jobs:
+  entries:
+    runs-on: ubuntu-latest
+    outputs:
+      releases: ${{ steps.check.outputs.releases }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - id: check
+        name: the index's rules and who changes what
+        shell: bash
+        env:
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          FORK: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
+          BASE: origin/${{ github.base_ref }}
+        run: |
+          set -euo pipefail
+          # main's own index and maintainers: a pull request never judges itself
+          git show "$BASE:index.toml" > "$RUNNER_TEMP/base-index.toml"
+          git show "$BASE:.github/MAINTAINERS" > "$RUNNER_TEMP/maintainers.txt"
+          git diff --name-only "$BASE...HEAD" > "$RUNNER_TEMP/changed.txt"
+          python .github/scripts/index_check.py --base "$RUNNER_TEMP/base-index.toml" \
+            --head index.toml --author "$AUTHOR" --fork "$FORK" \
+            --maintainers "$RUNNER_TEMP/maintainers.txt" --changed "$RUNNER_TEMP/changed.txt" \
+            --matrix "$RUNNER_TEMP/releases.json"
+          echo "releases=$(cat "$RUNNER_TEMP/releases.json")" >> "$GITHUB_OUTPUT"
+
   # The release zips fetched and checked once, handed to the runners as artifacts
   adam:
+    needs: entries
+    if: needs.entries.outputs.releases != '[]'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -42,29 +79,9 @@ jobs:
           name: adam-linux
           path: adam-linux
 
-  # The package folders the pull request changes
-  changed:
-    runs-on: ubuntu-latest
-    outputs:
-      names: ${{ steps.list.outputs.names }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - id: list
-        shell: bash
-        run: |
-          set -euo pipefail
-          names="$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" -- packages/ \
-            | cut -d/ -f2 | sort -u | while read -r name; do
-                if [ -d "packages/$name" ]; then echo "$name"; fi
-              done | tr '\n' ' ')"
-          echo "changed: ${names:-none}"
-          echo "names=$names" >> "$GITHUB_OUTPUT"
-
-  packages:
-    needs: [adam, changed]
-    if: needs.changed.outputs.names != ''
+  zips:
+    needs: [entries, adam]
+    if: needs.entries.outputs.releases != '[]'
     strategy:
       fail-fast: false
       matrix:
@@ -88,40 +105,69 @@ jobs:
         with:
           name: ${{ matrix.adam }}
           path: adam
-      - name: check each changed package
+      - name: the signatures of official releases
+        if: runner.os == 'Linux'
         env:
-          NAMES: ${{ needs.changed.outputs.names }}
+          RELEASES: ${{ needs.entries.outputs.releases }}
+          # Adam's release signing key (Adam's release notes, File Integrity)
+          ADAM_PUBLIC_KEY: RWSLGfwSOWByrazkUwTzwlJ3rozKvaSnr3KT2aS/hSPDSLzUTPgj/m2X
+        run: |
+          set -euo pipefail
+          sudo apt-get update -q && sudo apt-get install -y -q minisign
+          echo "$RELEASES" | python -c 'import json, sys
+          for r in json.load(sys.stdin):
+              if r["official"]:
+                  print(r["name"], r["version"], r["url"], r["signature"])' > "$RUNNER_TEMP/signed.txt"
+          while read -r name version url signature; do
+            work="$RUNNER_TEMP/sig/$name-$version"
+            mkdir -p "$work"
+            curl -fsSL --max-filesize 1073741824 -o "$work/$name-$version.zip" "$url"
+            curl -fsSL --max-filesize 65536 -o "$work/$name-$version.zip.minisig" "$signature"
+            minisign -Vm "$work/$name-$version.zip" -P "$ADAM_PUBLIC_KEY" \
+              || { echo "::error::$name $version: the signature does not verify with Adam's release key"; exit 1; }
+          done < "$RUNNER_TEMP/signed.txt"
+      - name: each added release, from its zip
+        env:
+          RELEASES: ${{ needs.entries.outputs.releases }}
         run: |
           set -euo pipefail
           adam="$PWD/adam/bin/${{ matrix.exe }}"
           chmod +x "$adam" || true
-          out="$RUNNER_TEMP/out"
+          export ADAM_CACHE_DIR="$RUNNER_TEMP/cache"
+          echo "$RELEASES" | python -c 'import json, sys
+          for r in json.load(sys.stdin):
+              print(r["name"], r["version"], r["url"], r["hash"], json.dumps(r))' > "$RUNNER_TEMP/added.txt"
           failed=0
-          for name in $NAMES; do
-            folder="packages/$name"
-            echo "::group::$name"
-            if ! python .github/scripts/check_package.py "$folder" > "$RUNNER_TEMP/rules.txt"; then
-              grep -v '^UNIT \|^TESTS ' "$RUNNER_TEMP/rules.txt"
-              echo "::error::$name: the repo's rules"; failed=1; echo "::endgroup::"; continue
+          while read -r name version url hash entry; do
+            echo "::group::$name $version"
+            work="$RUNNER_TEMP/work/$name-$version"
+            mkdir -p "$work"
+            # A user's project fetching it: adam's size limits, safe unpack and hash check
+            (cd "$work" && "$adam" init checkapp exe --no-banner > /dev/null)
+            if ! "$adam" package add "$url" --hash "$hash" --as pkg --project "$work/checkapp" \
+                --no-banner; then
+              echo "::error::$name $version: adam package add of its zip failed"
+              failed=1; echo "::endgroup::"; continue
+            fi
+            # The cache's copy is read-only: the checks work on their own copy
+            mkdir -p "$work/pkg"
+            cp -R "$ADAM_CACHE_DIR/packages/adam-tree-v1/${hash#adam-tree-v1:}/payload" \
+              "$work/pkg/$name"
+            chmod -R u+w "$work/pkg/$name"
+            if ! python .github/scripts/check_package.py "$work/pkg/$name" --entry "$entry" \
+                > "$work/rules.txt"; then
+              grep -v '^UNIT \|^TESTS ' "$work/rules.txt"
+              echo "::error::$name $version: the repo's rules"
+              failed=1; echo "::endgroup::"; continue
             fi
             ok=1
             while read -r unit; do
-              "$adam" check --no-banner "$unit" || { echo "::error::$name: adam check $unit"; ok=0; }
-            done < <(sed -n 's/^UNIT //p' "$RUNNER_TEMP/rules.txt")
-            tests="$(sed -n 's/^TESTS //p' "$RUNNER_TEMP/rules.txt")"
-            "$adam" build --no-banner "$tests" -o "$out/$name" -r \
-              || { echo "::error::$name: its tests"; ok=0; }
-            rm -f "$RUNNER_TEMP/one.txt" "$RUNNER_TEMP/two.txt"
-            "$adam" package export --no-banner --project "$folder" -o "$out/$name/one" > "$RUNNER_TEMP/one.txt" \
-              && "$adam" package export --no-banner --project "$folder" -o "$out/$name/two" > "$RUNNER_TEMP/two.txt" \
-              || { echo "::error::$name: adam package export"; ok=0; }
-            cat "$RUNNER_TEMP/one.txt" 2>/dev/null || true
-            one="$(grep '^hash ' "$RUNNER_TEMP/one.txt" 2>/dev/null || true)"
-            two="$(grep '^hash ' "$RUNNER_TEMP/two.txt" 2>/dev/null || true)"
-            if [ -z "$one" ] || [ "$one" != "$two" ]; then
-              echo "::error::$name: two exports give different hashes ('$one', '$two')"; ok=0
-            fi
+              "$adam" check --no-banner "$unit" || { echo "::error::$name $version: adam check $unit"; ok=0; }
+            done < <(sed -n 's/^UNIT //p' "$work/rules.txt")
+            tests="$(sed -n 's/^TESTS //p' "$work/rules.txt")"
+            "$adam" build --no-banner "$tests" -o "$work/out" -r \
+              || { echo "::error::$name $version: its tests"; ok=0; }
             if [ "$ok" = 0 ]; then failed=1; fi
             echo "::endgroup::"
-          done
+          done < "$RUNNER_TEMP/added.txt"
           exit "$failed"
