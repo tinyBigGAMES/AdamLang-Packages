@@ -38,7 +38,7 @@ license its `project.toml` names); a pull request whose table differs fails its 
 <!-- packages:begin (made by .github/scripts/readme_table.py from index.toml) -->
 | Package | Version | Wraps | What it does | License |
 |---|---|---|---|---|
-| *none yet* | | | | |
+| [Tweening](packages/Tweening/) | 0.1.0 | - | Back, Elastic and Bounce easing curves and a Tween, built on System.Math | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
 <!-- packages:end -->
 
 ## Contributing

@@ -9,3 +9,12 @@
 # attached, from the package's project.toml.
 
 format = 1
+
+[[package]]
+name = "Tweening"
+description = "Back, Elastic and Bounce easing curves and a Tween, built on System.Math"
+
+[[package.version]]
+version = "0.1.0"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/Tweening-0.1.0/Tweening-0.1.0.zip"
+hash = "adam-tree-v1:a4d7d408cde7540fa307e2a850157ba2f6f6fc277c845f9248a0f01251a1bed1"
