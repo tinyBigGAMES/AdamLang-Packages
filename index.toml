@@ -27,8 +27,8 @@ official = true
 [[package.version]]
 version = "0.1.0"
 library_version = "3.4.22"
-url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/SDL3-0.1.0.zip"
-signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/SDL3-0.1.0.zip.minisig"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/SDL3-0.1.0/SDL3-0.1.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/SDL3-0.1.0/SDL3-0.1.0.zip.minisig"
 hash = "adam-tree-v1:46dfbfd69f9aed08357cce1450728a154b4b386816bf445383d01f0a46c8eff3"
 
 [[package]]
