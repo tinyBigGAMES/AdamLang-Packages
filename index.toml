@@ -17,6 +17,21 @@
 format = 1
 
 [[package]]
+name = "SDL3"
+description = "SDL3 bindings: windows, input, audio, GPU and 2D rendering, linked statically"
+owner = "tinyBigGAMES"
+license = "MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception"
+library = "SDL3"
+official = true
+
+[[package.version]]
+version = "0.1.0"
+library_version = "3.4.22"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/SDL3-0.1.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/SDL3-0.1.0.zip.minisig"
+hash = "adam-tree-v1:46dfbfd69f9aed08357cce1450728a154b4b386816bf445383d01f0a46c8eff3"
+
+[[package]]
 name = "Tweening"
 description = "Back, Elastic and Bounce easing curves and a Tween, built on System.Math"
 owner = "tinyBigGAMES"
