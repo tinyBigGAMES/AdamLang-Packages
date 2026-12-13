@@ -48,3 +48,19 @@ version = "0.1.1"
 url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/Tweening-0.1.1/Tweening-0.1.1.zip"
 signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/Tweening-0.1.1/Tweening-0.1.1.zip.minisig"
 hash = "adam-tree-v1:bf2397fb3f9a4b2162c92e35606a239178398bf91b47cc5921cd5b3105c4813a"
+
+[[package]]
+name = "zstd"
+description = "zstd bindings: Zstandard fast lossless compression, multithreaded, linked statically"
+owner = "tinyBigGAMES"
+license = "MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception"
+library = "zstd"
+official = true
+
+[[package.version]]
+version = "1.0.0"
+minimum_adam_version = "0.3.0"
+library_version = "1.6.0"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/zstd-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/zstd-1.0.0.zip.minisig"
+hash = "adam-tree-v1:7fb6fea1718a26285b6260684569d37452de5b4c7f492299c3541c0fe33b6fe3"
