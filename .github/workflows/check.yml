@@ -6,9 +6,14 @@
 # live in its release zip (adam package export), hosted anywhere while the pull request is
 # open and copied onto this repo's release <name>-<version> on merge (publish.yml).
 #   entries  index_check.py: the index's rules, and who may change what (main's MAINTAINERS;
-#            owner, official, published releases never changed); the added releases
-#   zips     each added release, on Windows and Linux, with the official Adam release (its
-#            sha256 and minisign signature checked): fetched by `adam package add <url>
+#            owner, official, published releases never changed; a new release names its
+#            minimum_adam_version); the added releases; the Adam releases to test with
+#            (pkgindex.adam_versions: each added release's minimum_adam_version and the
+#            latest), a minimum naming an Adam with no release refused (the package waits
+#            for that release)
+#   zips     each added release, on Windows and Linux, with every official Adam release
+#            listed that meets its minimum_adam_version (its own minimum and the latest at
+#            least; each zip's sha256 and minisign signature checked): fetched by `adam package add <url>
 #            --hash <hash>` as a user's project would (size limits, safe unpack, the hash
 #            proven), its files checked against the repo's rules and its index entry
 #            (check_package.py: tests and libraries in the zip), adam check of every unit,
@@ -29,6 +34,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       releases: ${{ steps.check.outputs.releases }}
+      adams: ${{ steps.check.outputs.adams }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -43,6 +49,7 @@ jobs:
           AUTHOR: ${{ github.event.pull_request.user.login }}
           FORK: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
           BASE: origin/${{ github.base_ref }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           # main's own index and maintainers: a pull request never judges itself
@@ -54,29 +61,52 @@ jobs:
             --maintainers "$RUNNER_TEMP/maintainers.txt" --changed "$RUNNER_TEMP/changed.txt" \
             --matrix "$RUNNER_TEMP/releases.json"
           echo "releases=$(cat "$RUNNER_TEMP/releases.json")" >> "$GITHUB_OUTPUT"
+          # The Adam releases to test with: each added release's minimum and the latest
+          latest="$(gh api repos/tinyBigGAMES/AdamLang/releases/latest --jq .tag_name)"
+          python -c 'import json, sys
+          sys.path.insert(0, ".github/scripts")
+          import pkgindex
+          added = json.load(open(sys.argv[1], encoding="utf-8"))
+          print(json.dumps(pkgindex.adam_versions(added, sys.argv[2])))' \
+            "$RUNNER_TEMP/releases.json" "$latest" > "$RUNNER_TEMP/adams.json"
+          # A minimum naming an Adam with no release yet: the package waits for that release
+          for version in $(python -c 'import json, sys
+          print(" ".join(json.load(open(sys.argv[1], encoding="utf-8"))))' "$RUNNER_TEMP/adams.json"); do
+            if ! gh release view "$version" -R tinyBigGAMES/AdamLang > /dev/null 2>&1; then
+              echo "::error::minimum_adam_version $version: Adam $version has no release yet (the latest is $latest); the package waits for that release"
+              exit 1
+            fi
+          done
+          echo "adams=$(cat "$RUNNER_TEMP/adams.json")" >> "$GITHUB_OUTPUT"
 
-  # The release zips fetched and checked once, handed to the runners as artifacts
+  # Each Adam release to test with fetched and checked once, handed to the runners as
+  # artifacts (adam-windows-<version>, adam-linux-<version>)
   adam:
     needs: entries
     if: needs.entries.outputs.releases != '[]'
+    strategy:
+      matrix:
+        adam: ${{ fromJSON(needs.entries.outputs.adams) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/fetch-adam
         with:
           triple: x86_64-windows-gnu
+          version: ${{ matrix.adam }}
           folder: adam-windows
       - uses: ./.github/actions/fetch-adam
         with:
           triple: x86_64-linux-gnu
+          version: ${{ matrix.adam }}
           folder: adam-linux
       - uses: actions/upload-artifact@v7
         with:
-          name: adam-windows
+          name: adam-windows-${{ matrix.adam }}
           path: adam-windows
       - uses: actions/upload-artifact@v7
         with:
-          name: adam-linux
+          name: adam-linux-${{ matrix.adam }}
           path: adam-linux
 
   zips:
@@ -85,14 +115,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
+        adam: ${{ fromJSON(needs.entries.outputs.adams) }}
+        target:
           - os: windows-latest
-            adam: adam-windows
+            artifact: adam-windows
             exe: adam.exe
           - os: ubuntu-latest
-            adam: adam-linux
+            artifact: adam-linux
             exe: adam
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.target.os }}
     defaults:
       run:
         shell: bash
@@ -103,7 +134,7 @@ jobs:
           python-version: "3.12"
       - uses: actions/download-artifact@v8
         with:
-          name: ${{ matrix.adam }}
+          name: ${{ matrix.target.artifact }}-${{ matrix.adam }}
           path: adam
       - name: the signatures of official releases
         if: runner.os == 'Linux'
@@ -131,12 +162,17 @@ jobs:
           RELEASES: ${{ needs.entries.outputs.releases }}
         run: |
           set -euo pipefail
-          adam="$PWD/adam/bin/${{ matrix.exe }}"
+          adam="$PWD/adam/bin/${{ matrix.target.exe }}"
           chmod +x "$adam" || true
           export ADAM_CACHE_DIR="$RUNNER_TEMP/cache"
+          # Only the releases this Adam meets the minimum_adam_version of
           echo "$RELEASES" | python -c 'import json, sys
+          sys.path.insert(0, ".github/scripts")
+          import pkgindex
           for r in json.load(sys.stdin):
-              print(r["name"], r["version"], r["url"], r["hash"], json.dumps(r))' > "$RUNNER_TEMP/added.txt"
+              if pkgindex.fits(r["minimum_adam_version"], sys.argv[1]):
+                  print(r["name"], r["version"], r["url"], r["hash"], json.dumps(r))' \
+            "${{ matrix.adam }}" > "$RUNNER_TEMP/added.txt"
           failed=0
           while read -r name version url hash entry; do
             echo "::group::$name $version"

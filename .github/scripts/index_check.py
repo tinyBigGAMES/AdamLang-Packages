@@ -10,8 +10,8 @@
 #   - the head index keeps every rule (pkgindex.py)
 #   - only a maintainer may change files other than index.toml
 #   - a published release never changes or goes: every base release is in the head with the
-#     same url, signature, library_version and hash (a maintainer may remove a release or a
-#     package: a takedown)
+#     same url, signature, minimum_adam_version, library_version and hash (a maintainer may
+#     remove a release or a package: a takedown)
 #   - a new package's owner is the pull request's author (a maintainer may add any)
 #   - owner and official are changed only by a maintainer; setting official = true, or adding
 #     a release to an official package, only from a maintainer's branch of this repo (never a
@@ -19,8 +19,9 @@
 #   - a new release of a listed package, and a change to its description, library or
 #     license, come from its owner or a maintainer
 #   - an official package's new release carries a signature (minisign, Adam's release key)
-# --matrix writes the added releases as JSON (name, version, url, hash, signature, description,
-# library, library_version, license, official) for the zip check. Exit 0 when all hold, 1 on a
+#   - every new release names the oldest adam it needs (minimum_adam_version)
+# --matrix writes the added releases as JSON (name, version, minimum_adam_version, url, hash,
+# signature, description, library, library_version, license, official) for the zip check. Exit 0 when all hold, 1 on a
 # finding (each printed), 2 on a usage mistake.
 
 import argparse
@@ -70,7 +71,7 @@ def check(base_text: str, head_text: str, author: str, fork: bool, maintainers: 
                                 "(a maintainer takes one down)")
             continue
         new = head_releases[key][1]
-        for field in ("url", "signature", "library_version", "hash"):
+        for field in ("url", "signature", "minimum_adam_version", "library_version", "hash"):
             if record.get(field, "") != new.get(field, ""):
                 findings.append(f"{key[0]} {key[1]} is published: its {field} never changes")
 
@@ -107,12 +108,16 @@ def check(base_text: str, head_text: str, author: str, fork: bool, maintainers: 
             if old is not None and old["owner"].lower() != login and not maintainer:
                 findings.append(f"{name} {record['version']}: a new release of a listed package "
                                 f"comes from its owner ('{old['owner']}') or a maintainer")
+            if not record.get("minimum_adam_version"):
+                findings.append(f"{name} {record['version']}: a new release names the oldest adam "
+                                "it needs (minimum_adam_version; adam package export prints it)")
             if official and not record.get("signature"):
                 findings.append(f"{name} {record['version']}: an official release carries a "
                                 "signature (the zip's .minisig, signed with Adam's release key)")
             added.append({
                 "name": name,
                 "version": record["version"],
+                "minimum_adam_version": record.get("minimum_adam_version", ""),
                 "url": record["url"],
                 "hash": record["hash"],
                 "signature": record.get("signature", ""),

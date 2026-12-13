@@ -10,13 +10,17 @@
 #                        owner (the GitHub user or organization who publishes it), license
 #                        (as its project.toml names it), library (the library it wraps,
 #                        optional), official (true: made by the maintainers; absent: endorsed)
-#   [[package.version]]  version (SemVer 2.0.0), library_version (optional, only with library),
+#   [[package.version]]  version (SemVer 2.0.0), minimum_adam_version (SemVer: the oldest adam
+#                        the release needs; required on a new release by index_check.py,
+#                        absent on releases published before it), library_version (optional,
+#                        only with library),
 #                        url (https, the release zip), hash (adam-tree-v1, as adam package
 #                        export printed it), signature (optional https url of the zip's
 #                        .minisig; every official release added since the index-only repo has one)
 # Any other key is a finding (a typo must not pass). load() checks every rule and returns
 # the header lines (up to `format = 1`) and the packages; index_text() writes the one fixed
 # form: the header, then the packages sorted by name, each release in its listed order.
+# fits() and adam_versions() say which Adam releases a release is tested with (check.yml).
 
 import json
 import re
@@ -37,7 +41,7 @@ REPO = "tinyBigGAMES/AdamLang-Packages"
 RELEASE_DOWNLOAD = f"https://github.com/{REPO}/releases/download/"
 
 PACKAGE_KEYS = ("name", "description", "owner", "license", "library", "official", "version")
-VERSION_KEYS = ("version", "library_version", "url", "signature", "hash")
+VERSION_KEYS = ("version", "minimum_adam_version", "library_version", "url", "signature", "hash")
 
 
 class Finding(Exception):
@@ -79,6 +83,20 @@ def headline(entry: dict) -> dict:
     versions = entry["version"]
     full = [record for record in versions if not is_pre(record["version"])]
     return max(full or versions, key=lambda record: semver_key(record["version"]))
+
+
+def fits(minimum: str, adam_version: str) -> bool:
+    """True when an adam of adam_version meets a release's minimum_adam_version ("": any adam)."""
+    return not minimum or semver_key(minimum) <= semver_key(adam_version)
+
+
+def adam_versions(added: list, latest: str) -> list:
+    """The Adam releases added releases are tested with: each one's minimum_adam_version and
+    the latest release, oldest first, each once."""
+    wanted = {record["minimum_adam_version"] for record in added
+              if record.get("minimum_adam_version")}
+    wanted.add(latest)
+    return sorted(wanted, key=semver_key)
 
 
 def published_url(name: str, version: str, file_name: str) -> str:
@@ -154,6 +172,9 @@ def load(text: str, where: str = "index.toml"):
                 raise Finding(f"{vat}: listed twice")
             seen.add(version)
             _unknown(record, VERSION_KEYS, vat)
+            minimum = _text(record, "minimum_adam_version", vat, False)
+            if minimum and not SEMVER.match(minimum):
+                raise Finding(f"{vat}: minimum_adam_version '{minimum}' is not SemVer 2.0.0")
             if _text(record, "library_version", vat, False) and not library:
                 raise Finding(f"{vat}: library_version needs the package's library")
             if not _text(record, "url", vat, True).startswith("https://"):
@@ -189,6 +210,8 @@ def index_text(header: list, packages: list) -> str:
             lines.append("official = true")
         for record in entry["version"]:
             lines += ["", "[[package.version]]", f"version = {quote(record['version'])}"]
+            if record.get("minimum_adam_version"):
+                lines.append(f"minimum_adam_version = {quote(record['minimum_adam_version'])}")
             if record.get("library_version"):
                 lines.append(f"library_version = {quote(record['library_version'])}")
             lines.append(f"url = {quote(record['url'])}")

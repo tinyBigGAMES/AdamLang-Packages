@@ -15,7 +15,8 @@
 #     package.paths selects it: the zip ships its tests, so the check runs what users get
 #   - every library a [targets.<triple>] table names is there, and package.paths selects it
 #   - --entry (the index entry, as index_check.py's matrix gives it): name, version,
-#     description, library, library_version and license are the ones project.toml says
+#     description, library, library_version, license and minimum_adam_version are the ones
+#     project.toml says
 # Prints one line per finding; exit 1 on any. Also prints the unit files, one per line after
 # "UNIT ", and the test program after "TESTS ", for the workflow.
 
@@ -114,6 +115,7 @@ def main() -> int:
             "library": str(package.get("library", "")),
             "library_version": str(package.get("library_version", "")),
             "license": str(package.get("license", "")),
+            "minimum_adam_version": str(package.get("minimum_adam_version", "")),
         }
         for field, value in said.items():
             if entry.get(field, "") != value:
