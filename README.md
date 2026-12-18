@@ -44,8 +44,6 @@ same two lines from it.
 
 ## Packages
 
-The table is made from `index.toml` by `python .github/scripts/readme_table.py`.
-
 <!-- packages:begin (made by .github/scripts/readme_table.py from index.toml) -->
 | Package | Version | Wraps | What it does | Owner | License |
 |---|---|---|---|---|---|
