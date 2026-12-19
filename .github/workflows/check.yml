@@ -19,6 +19,9 @@
 #            (check_package.py: tests and libraries in the zip), adam check of every unit,
 #            its test program built and run from the zip; an official release's signature
 #            verified with Adam's release key
+#   gate     the one check main's ruleset requires: green only when every job above passed
+#            (adam and zips skipped for a pull request adding no release); its name never
+#            moves with the matrix's Adam versions, as `zips (0.3.0, ...)` does
 # Fork pull requests run read-only with no secrets: never pull_request_target.
 
 name: check
@@ -207,3 +210,22 @@ jobs:
             echo "::endgroup::"
           done < "$RUNNER_TEMP/added.txt"
           exit "$failed"
+
+  gate:
+    needs: [entries, adam, zips]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: every check job passed
+        shell: bash
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          set -euo pipefail
+          for result in $RESULTS; do
+            case "$result" in
+              success|skipped) ;;
+              *) echo "::error::a check job ended $result"; exit 1 ;;
+            esac
+          done
+          echo "every check job passed: $RESULTS"

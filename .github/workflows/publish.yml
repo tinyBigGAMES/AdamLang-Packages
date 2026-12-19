@@ -12,6 +12,9 @@
 # (index_publish.py set) and README.md's table is made again (also after a merge that adds
 # no release), committed and pushed to main.
 # The same hash holds before and after: a project pinning the first url keeps working.
+# It pushes to main as the AdamLang Publisher GitHub App (its token from the repo's
+# PUBLISHER_CLIENT_ID variable and PUBLISHER_APP_KEY secret), the one actor main's ruleset
+# lets past its required checks; that push runs publish again, which finds nothing pending.
 
 name: publish
 
@@ -23,7 +26,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 # one index commit at a time: two merges together never race for main
 concurrency:
@@ -34,7 +37,16 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
+      # The App's token, contents write only: what pushes to main and makes the releases
+      - uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          client-id: ${{ vars.PUBLISHER_CLIENT_ID }}
+          private-key: ${{ secrets.PUBLISHER_APP_KEY }}
+          permission-contents: write
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -45,7 +57,7 @@ jobs:
       - name: copy each release here and point the index at it
         shell: bash
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
           # Adam's release signing key (Adam's release notes, File Integrity)
           ADAM_PUBLIC_KEY: RWSLGfwSOWByrazkUwTzwlJ3rozKvaSnr3KT2aS/hSPDSLzUTPgj/m2X
         run: |
@@ -53,8 +65,10 @@ jobs:
           sudo apt-get update -q && sudo apt-get install -y -q minisign
           adam="$PWD/adam/bin/adam"
           export ADAM_CACHE_DIR="$RUNNER_TEMP/cache"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # git pushes as the App's bot user (its id: gh api "/users/adamlang-publisher[bot]")
+          gh auth setup-git
+          git config user.name "adamlang-publisher[bot]"
+          git config user.email "371200567+adamlang-publisher[bot]@users.noreply.github.com"
           python .github/scripts/index_publish.py pending | python -c 'import json, sys
           for r in json.load(sys.stdin):
               print(r["name"], r["version"], r["url"], r["hash"], r["signature"] or "-")' \
