@@ -481,8 +481,8 @@ official = true
 version = "1.0.0"
 minimum_adam_version = "0.4.0"
 library_version = "1.25"
-url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_vorbis-1.0.0.zip"
-signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_vorbis-1.0.0.zip.minisig"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/stb_vorbis-1.0.0/stb_vorbis-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/stb_vorbis-1.0.0/stb_vorbis-1.0.0.zip.minisig"
 hash = "adam-tree-v1:2edfcd7ee63540b353bde8a19a63c10a96c7458389a1fc0b25b89c504c245b7d"
 
 [[package]]
