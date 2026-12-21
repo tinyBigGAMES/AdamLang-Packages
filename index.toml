@@ -97,8 +97,8 @@ official = true
 [[package.version]]
 version = "1.0.0"
 minimum_adam_version = "0.4.0"
-url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/TMX-1.0.0.zip"
-signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/TMX-1.0.0.zip.minisig"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/TMX-1.0.0/TMX-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/TMX-1.0.0/TMX-1.0.0.zip.minisig"
 hash = "adam-tree-v1:977c6cc1e8d755390a475289ea76292803efc493b1431b8b18981b891af0d188"
 
 [[package]]
