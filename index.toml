@@ -88,6 +88,20 @@ signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download
 hash = "adam-tree-v1:d793446ef6a17855f90152f46588ef287ef441a36392ddc8ae65360cab638725"
 
 [[package]]
+name = "TMX"
+description = "Tiled TMX maps read over System.XML: tilesets, tile, object, image and group layers, templates"
+owner = "tinyBigGAMES"
+license = "MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception"
+official = true
+
+[[package.version]]
+version = "1.0.0"
+minimum_adam_version = "0.4.0"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/TMX-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/TMX-1.0.0.zip.minisig"
+hash = "adam-tree-v1:977c6cc1e8d755390a475289ea76292803efc493b1431b8b18981b891af0d188"
+
+[[package]]
 name = "Tweening"
 description = "Back, Elastic and Bounce easing curves and a Tween, built on System.Math"
 owner = "tinyBigGAMES"
