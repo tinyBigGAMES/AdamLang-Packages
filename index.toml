@@ -353,8 +353,8 @@ official = true
 version = "1.0.0"
 minimum_adam_version = "0.4.0"
 library_version = "0.6"
-url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_hexwave-1.0.0.zip"
-signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_hexwave-1.0.0.zip.minisig"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/stb_hexwave-1.0.0/stb_hexwave-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/stb_hexwave-1.0.0/stb_hexwave-1.0.0.zip.minisig"
 hash = "adam-tree-v1:72485c46d67db63196ed4431e0e18ca28bd0af035e5b053afc9445caf94d4346"
 
 [[package]]
