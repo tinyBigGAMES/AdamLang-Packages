@@ -111,6 +111,22 @@ signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download
 hash = "adam-tree-v1:8309faf7ee34b1eabe196cad58f5d137a18763922a420c7b3d15501e213904c7"
 
 [[package]]
+name = "llama"
+description = "llama.cpp: run GGUF models (text generation, chat, embeddings, decision models) on a Vulkan GPU or the CPU, linked statically"
+owner = "tinyBigGAMES"
+license = "MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception"
+library = "llama"
+official = true
+
+[[package.version]]
+version = "1.0.0"
+minimum_adam_version = "0.4.0"
+library_version = "b13360"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/llama-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/llama-1.0.0.zip.minisig"
+hash = "adam-tree-v1:9bd39b5c262d0078202edc994388770c63b757511f4dd3555b9540e1200131fb"
+
+[[package]]
 name = "Lua"
 description = "Lua bindings: a powerful, efficient, lightweight, embeddable scripting language, linked statically"
 owner = "tinyBigGAMES"
