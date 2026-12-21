@@ -28,8 +28,8 @@ official = true
 version = "1.0.0"
 minimum_adam_version = "0.4.0"
 library_version = "eec0a9f462af"
-url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/MojoAL-1.0.0.zip"
-signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/MojoAL-1.0.0.zip.minisig"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/MojoAL-1.0.0/MojoAL-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/MojoAL-1.0.0/MojoAL-1.0.0.zip.minisig"
 hash = "adam-tree-v1:27265205a59423b36c3a3f4ab6edff56049b209cbf1a0ea91f0966423a0103d4"
 
 [[package]]
