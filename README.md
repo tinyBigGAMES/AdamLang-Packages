@@ -33,12 +33,12 @@ same two lines from it.
 
 ## 🏷️ Official, endorsed, or any URL
 
-- ⭐ **Official**: made by the Adam maintainers (tinyBigGAMES). `adam package search` marks it
+- **Official**: made by the Adam maintainers (tinyBigGAMES). `adam package search` marks it
   `[official]` and lists it first. Each official release zip is also signed with Adam's
   release key: its `.minisig` sits beside the zip on the release.
-- ✅ **Endorsed**: any other package in the index. Its release was reviewed and checked (below)
+- **Endorsed**: any other package in the index. Its release was reviewed and checked (below)
   and its zip is hosted here, so it never goes away. Search shows it `by <owner>`.
-- 🌐 **Any URL**: a package does not have to be in the index at all.
+- **Any URL**: a package does not have to be in the index at all.
   `adam package add <url> --hash <hash>` takes a zip from anywhere; the hash still proves
   its files.
 
@@ -155,23 +155,23 @@ run the tests with `-- --all-must-run` and a test not run fails instead.
 
 Every release:
 
-- 📜 uses an open-source license that allows redistribution, named in its `project.toml`
+- uses an open-source license that allows redistribution, named in its `project.toml`
   (`license`) and in a `LICENSE` file;
-- 💬 says what it does in one line (`description`);
-- 🏷️ names its units with its own prefix (its `[project]` name), so two packages never clash;
-- 🧪 ships a test program `tests/<name>_tests.adam` with `@unitTestMode on;` inside its zip, its
+- says what it does in one line (`description`);
+- names its units with its own prefix (its `[project]` name), so two packages never clash;
+- ships a test program `tests/<name>_tests.adam` with `@unitTestMode on;` inside its zip, its
   test blocks proving the package (its exit code is the number of failed tests);
-- 📦 holds every library its `[targets.<triple>]` tables name;
-- 🎯 matches its index entry: name, version, description, library, library_version, license
+- holds every library its `[targets.<triple>]` tables name;
+- matches its index entry: name, version, description, library, library_version, license
   and minimum_adam_version are what its `project.toml` says.
 
 And the index:
 
-- 🔒 a published release never changes: its `url`, `hash` and `signature` stay as they are;
-- 👤 a new package's `owner` is the author of its pull request;
-- 🛡️ `owner` and `official` are set only by the maintainers (`.github/MAINTAINERS`), and
+- a published release never changes: its `url`, `hash` and `signature` stay as they are;
+- a new package's `owner` is the author of its pull request;
+- `owner` and `official` are set only by the maintainers (`.github/MAINTAINERS`), and
   `official` only from a branch of this repo, never a fork;
-- 📐 a zip stays within the download limits adam sets for every package (`max_zip_mib` and the
+- a zip stays within the download limits adam sets for every package (`max_zip_mib` and the
   others): the check fetches it with them.
 
 The repo itself (this README, the index, the workflows) is under the Mozilla Public License 2.0.
