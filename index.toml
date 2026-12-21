@@ -326,6 +326,22 @@ signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download
 hash = "adam-tree-v1:720d0099f3493779c6fc929edeae02f4431dd8e93a3f111712ea806223f2d992"
 
 [[package]]
+name = "stb_herringbone_wang_tile"
+description = "stb_herringbone_wang_tile bindings: herringbone Wang tile map generation, linked statically"
+owner = "tinyBigGAMES"
+license = "MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception"
+library = "stb_herringbone_wang_tile"
+official = true
+
+[[package.version]]
+version = "1.0.0"
+minimum_adam_version = "0.4.0"
+library_version = "0.7"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_herringbone_wang_tile-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_herringbone_wang_tile-1.0.0.zip.minisig"
+hash = "adam-tree-v1:4e42b802fa2c732ca10c6bd7cac8be22e3fe90878383a55dff01030c880a50ed"
+
+[[package]]
 name = "TMX"
 description = "Tiled TMX maps read over System.XML: tilesets, tile, object, image and group layers, templates"
 owner = "tinyBigGAMES"
