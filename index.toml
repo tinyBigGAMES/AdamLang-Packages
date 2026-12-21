@@ -406,6 +406,22 @@ signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download
 hash = "adam-tree-v1:2c099b30a07adf5947552ae588b0a8abe5ae26b559aede9308d6071c121f0691"
 
 [[package]]
+name = "stb_leakcheck"
+description = "stb_leakcheck bindings: allocation tracking that reports the blocks never freed, linked statically"
+owner = "tinyBigGAMES"
+license = "MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception"
+library = "stb_leakcheck"
+official = true
+
+[[package.version]]
+version = "1.0.0"
+minimum_adam_version = "0.4.0"
+library_version = "0.7"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_leakcheck-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_leakcheck-1.0.0.zip.minisig"
+hash = "adam-tree-v1:dbceb9c271b806cc3227a59afcdfd6b078198b6a12e955b531d7556806b7566a"
+
+[[package]]
 name = "TMX"
 description = "Tiled TMX maps read over System.XML: tilesets, tile, object, image and group layers, templates"
 owner = "tinyBigGAMES"
