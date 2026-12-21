@@ -273,8 +273,8 @@ official = true
 version = "1.0.0"
 minimum_adam_version = "0.4.0"
 library_version = "1.0"
-url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_divide-1.0.0.zip"
-signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_divide-1.0.0.zip.minisig"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/stb_divide-1.0.0/stb_divide-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/stb_divide-1.0.0/stb_divide-1.0.0.zip.minisig"
 hash = "adam-tree-v1:75cdead6f5be7926149d71f4773aa7438ac860c87b85d2e5f022597dc6390295"
 
 [[package]]
