@@ -79,6 +79,22 @@ signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download
 hash = "adam-tree-v1:8309faf7ee34b1eabe196cad58f5d137a18763922a420c7b3d15501e213904c7"
 
 [[package]]
+name = "Lua"
+description = "Lua bindings: a powerful, efficient, lightweight, embeddable scripting language, linked statically"
+owner = "tinyBigGAMES"
+license = "MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception"
+library = "Lua"
+official = true
+
+[[package.version]]
+version = "1.0.0"
+minimum_adam_version = "0.4.0"
+library_version = "5.5.1"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/Lua-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/Lua-1.0.0.zip.minisig"
+hash = "adam-tree-v1:6ed20c837fc294935960e63480e14c76919a04b483b73ff444d743ff4b3ec5bc"
+
+[[package]]
 name = "MojoAL"
 description = "MojoAL bindings: OpenAL 1.1 3D audio over SDL3, linked statically"
 owner = "tinyBigGAMES"
