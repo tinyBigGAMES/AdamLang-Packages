@@ -204,7 +204,9 @@ jobs:
               "$adam" check --no-banner "$unit" || { echo "::error::$name $version: adam check $unit"; ok=0; }
             done < <(sed -n 's/^UNIT //p' "$work/rules.txt")
             tests="$(sed -n 's/^TESTS //p' "$work/rules.txt")"
-            "$adam" build --no-banner "$tests" -o "$work/out" -r \
+            # Built in the package's own output folder, as a user builds them, so a test
+            # reaches what its package ships ($P: counts from there; s336 llama)
+            "$adam" build --no-banner "$tests" -r \
               || { echo "::error::$name $version: its tests"; ok=0; }
             if [ "$ok" = 0 ]; then failed=1; fi
             echo "::endgroup::"
