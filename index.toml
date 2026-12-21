@@ -28,8 +28,8 @@ official = true
 version = "1.0.0"
 minimum_adam_version = "0.4.0"
 library_version = "3.2.0"
-url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/Box2D-1.0.0.zip"
-signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/Box2D-1.0.0.zip.minisig"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/Box2D-1.0.0/Box2D-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/Box2D-1.0.0/Box2D-1.0.0.zip.minisig"
 hash = "adam-tree-v1:4d1286d5ce54b22140bd79b953c098f3af64465d8342eaf502e3a9275ca81678"
 
 [[package]]
