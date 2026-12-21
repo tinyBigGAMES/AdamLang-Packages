@@ -60,8 +60,8 @@ official = true
 version = "1.0.0"
 minimum_adam_version = "0.4.0"
 library_version = "3.5.1"
-url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/GLFW-1.0.0.zip"
-signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/GLFW-1.0.0.zip.minisig"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/GLFW-1.0.0/GLFW-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/GLFW-1.0.0/GLFW-1.0.0.zip.minisig"
 hash = "adam-tree-v1:02fba9ced74746e61430dbd82e9095831e9762a570139e2ecacb895ab193958a"
 
 [[package]]

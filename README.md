@@ -49,6 +49,7 @@ same two lines from it.
 |---|---|---|---|---|---|
 | Box2D | 1.0.0 | Box2D 3.2.0 | Box2D bindings: a 2D rigid body physics engine for games, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
 | ENet | 1.0.0 | ENet 1.3.18 | ENet bindings: reliable UDP networking for games, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
+| GLFW | 1.0.0 | GLFW 3.5.1 | GLFW bindings: windows, OpenGL and Vulkan contexts, input and monitors, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
 | MojoAL | 1.0.0 | mojoAL eec0a9f462af | MojoAL bindings: OpenAL 1.1 3D audio over SDL3, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
 | SDL3 | 1.0.0 | SDL3 3.4.22 | SDL3 bindings: windows, input, audio, GPU and 2D rendering, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
 | SDL3_mixer | 1.0.0 | SDL3_mixer 3.2.6 | SDL3_mixer bindings: sound and music loading, playback and mixing over SDL3 audio | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
