@@ -90,8 +90,8 @@ official = true
 version = "1.0.0"
 minimum_adam_version = "0.4.0"
 library_version = "5.5.1"
-url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/Lua-1.0.0.zip"
-signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/Lua-1.0.0.zip.minisig"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/Lua-1.0.0/Lua-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/Lua-1.0.0/Lua-1.0.0.zip.minisig"
 hash = "adam-tree-v1:6ed20c837fc294935960e63480e14c76919a04b483b73ff444d743ff4b3ec5bc"
 
 [[package]]
