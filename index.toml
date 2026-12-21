@@ -310,6 +310,22 @@ signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download
 hash = "adam-tree-v1:1511b3c5685dab302cf6b24a61beb366f6e443cc29d9cb01c620afc0c7f00876"
 
 [[package]]
+name = "stb_easy_font"
+description = "stb_easy_font bindings: a small bitmap font drawn as quads into a vertex buffer, linked statically"
+owner = "tinyBigGAMES"
+license = "MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception"
+library = "stb_easy_font"
+official = true
+
+[[package.version]]
+version = "1.0.0"
+minimum_adam_version = "0.4.0"
+library_version = "1.2"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_easy_font-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_easy_font-1.0.0.zip.minisig"
+hash = "adam-tree-v1:720d0099f3493779c6fc929edeae02f4431dd8e93a3f111712ea806223f2d992"
+
+[[package]]
 name = "TMX"
 description = "Tiled TMX maps read over System.XML: tilesets, tile, object, image and group layers, templates"
 owner = "tinyBigGAMES"
