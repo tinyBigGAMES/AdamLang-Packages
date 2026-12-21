@@ -246,6 +246,22 @@ signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download
 hash = "adam-tree-v1:9fc0a04cfca3af834eb3bf66acf52d6f2d7cd6149e965a782909b2e43c88bdf7"
 
 [[package]]
+name = "stb_c_lexer"
+description = "stb_c_lexer bindings: a lexer for C-like languages, linked statically"
+owner = "tinyBigGAMES"
+license = "MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception"
+library = "stb_c_lexer"
+official = true
+
+[[package.version]]
+version = "1.0.0"
+minimum_adam_version = "0.4.0"
+library_version = "0.14"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_c_lexer-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_c_lexer-1.0.0.zip.minisig"
+hash = "adam-tree-v1:d429fe6c175b29a9fe8f1c12a6411edea7f4dfa91eac88b9549c11e8e0fa562b"
+
+[[package]]
 name = "TMX"
 description = "Tiled TMX maps read over System.XML: tilesets, tile, object, image and group layers, templates"
 owner = "tinyBigGAMES"
