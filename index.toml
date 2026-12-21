@@ -143,6 +143,22 @@ signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download
 hash = "adam-tree-v1:6ed20c837fc294935960e63480e14c76919a04b483b73ff444d743ff4b3ec5bc"
 
 [[package]]
+name = "miniaudio"
+description = "miniaudio bindings: audio playback and capture, decoding, mixing and effects, linked statically"
+owner = "tinyBigGAMES"
+license = "MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception"
+library = "miniaudio"
+official = true
+
+[[package.version]]
+version = "1.0.0"
+minimum_adam_version = "0.4.0"
+library_version = "0.11.26"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/miniaudio-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/miniaudio-1.0.0.zip.minisig"
+hash = "adam-tree-v1:897dd241ad2989ce42e9a750cc7ceef17d6c5ec76867e45291fc66de1f16e33e"
+
+[[package]]
 name = "MojoAL"
 description = "MojoAL bindings: OpenAL 1.1 3D audio over SDL3, linked statically"
 owner = "tinyBigGAMES"
