@@ -67,8 +67,8 @@ official = true
 version = "1.0.0"
 minimum_adam_version = "0.4.0"
 library_version = "3.2.6"
-url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/SDL3_mixer-1.0.0.zip"
-signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/SDL3_mixer-1.0.0.zip.minisig"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/SDL3_mixer-1.0.0/SDL3_mixer-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/SDL3_mixer-1.0.0/SDL3_mixer-1.0.0.zip.minisig"
 hash = "adam-tree-v1:050c183d68f118c052f3a030cd55c64084a4482b884b3919f7038f48b1706708"
 
 [[package]]
