@@ -470,6 +470,22 @@ signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download
 hash = "adam-tree-v1:1ccacf545b3f24d36c8e9eb91b86b12684c9b5386637528cfbc9edae142c5e66"
 
 [[package]]
+name = "stb_vorbis"
+description = "stb_vorbis bindings: an Ogg Vorbis audio decoder, linked statically"
+owner = "tinyBigGAMES"
+license = "MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception"
+library = "stb_vorbis"
+official = true
+
+[[package.version]]
+version = "1.0.0"
+minimum_adam_version = "0.4.0"
+library_version = "1.25"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_vorbis-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_vorbis-1.0.0.zip.minisig"
+hash = "adam-tree-v1:2edfcd7ee63540b353bde8a19a63c10a96c7458389a1fc0b25b89c504c245b7d"
+
+[[package]]
 name = "TMX"
 description = "Tiled TMX maps read over System.XML: tilesets, tile, object, image and group layers, templates"
 owner = "tinyBigGAMES"
