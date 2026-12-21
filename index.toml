@@ -438,6 +438,22 @@ signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download
 hash = "adam-tree-v1:9e75cf2e665598c41d12cce7913535c3f6c57cd8fd9386b2d14616705f8c6ea0"
 
 [[package]]
+name = "stb_rect_pack"
+description = "stb_rect_pack bindings: rectangle packing for texture atlases, linked statically"
+owner = "tinyBigGAMES"
+license = "MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception"
+library = "stb_rect_pack"
+official = true
+
+[[package.version]]
+version = "1.0.0"
+minimum_adam_version = "0.4.0"
+library_version = "1.02"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_rect_pack-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_rect_pack-1.0.0.zip.minisig"
+hash = "adam-tree-v1:a8e1fdf2b34c0b3c9360a25eb9096cdb18019c5ae54a31bf43abcc312a4b6d3c"
+
+[[package]]
 name = "TMX"
 description = "Tiled TMX maps read over System.XML: tilesets, tile, object, image and group layers, templates"
 owner = "tinyBigGAMES"
