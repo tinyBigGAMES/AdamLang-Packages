@@ -230,6 +230,22 @@ signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download
 hash = "adam-tree-v1:d793446ef6a17855f90152f46588ef287ef441a36392ddc8ae65360cab638725"
 
 [[package]]
+name = "SQLite"
+description = "SQLite bindings: a self-contained, serverless, zero-configuration SQL database engine, linked statically"
+owner = "tinyBigGAMES"
+license = "MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception"
+library = "SQLite"
+official = true
+
+[[package.version]]
+version = "1.0.0"
+minimum_adam_version = "0.4.0"
+library_version = "3.55.0"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/SQLite-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/SQLite-1.0.0.zip.minisig"
+hash = "adam-tree-v1:9fc0a04cfca3af834eb3bf66acf52d6f2d7cd6149e965a782909b2e43c88bdf7"
+
+[[package]]
 name = "TMX"
 description = "Tiled TMX maps read over System.XML: tilesets, tile, object, image and group layers, templates"
 owner = "tinyBigGAMES"
