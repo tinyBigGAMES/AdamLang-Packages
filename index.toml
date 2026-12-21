@@ -200,8 +200,8 @@ hash = "adam-tree-v1:bf2397fb3f9a4b2162c92e35606a239178398bf91b47cc5921cd5b3105c
 [[package.version]]
 version = "1.0.0"
 minimum_adam_version = "0.4.0"
-url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/Tweening-1.0.0.zip"
-signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/Tweening-1.0.0.zip.minisig"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/Tweening-1.0.0/Tweening-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/Tweening-1.0.0/Tweening-1.0.0.zip.minisig"
 hash = "adam-tree-v1:30469461f5502da0bf6c250d7759a432cc57f2c8201ea5910ed011e14a3649a9"
 
 [[package]]

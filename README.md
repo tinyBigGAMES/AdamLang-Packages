@@ -57,7 +57,7 @@ same two lines from it.
 | SDL3_mixer | 1.0.0 | SDL3_mixer 3.2.6 | SDL3_mixer bindings: sound and music loading, playback and mixing over SDL3 audio | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
 | SDL_gp | 1.0.0 | SDL_gp 2edc83213b19 | SDL_gp bindings: a fast 2D painter over SDL3's GPU API, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
 | TMX | 1.0.0 | - | Tiled TMX maps read over System.XML: tilesets, tile, object, image and group layers, templates | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| Tweening | 0.1.1 | - | Back, Elastic and Bounce easing curves and a Tween, built on System.Math | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
+| Tweening | 1.0.0 | - | Back, Elastic and Bounce easing curves and a Tween, built on System.Math | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
 | zstd | 1.1.0 | zstd 1.6.0 | zstd bindings: Zstandard fast lossless compression, multithreaded, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
 <!-- packages:end -->
 
