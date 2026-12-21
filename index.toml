@@ -33,6 +33,22 @@ signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download
 hash = "adam-tree-v1:4d1286d5ce54b22140bd79b953c098f3af64465d8342eaf502e3a9275ca81678"
 
 [[package]]
+name = "cgltf"
+description = "cgltf bindings: glTF 2.0 loading and writing, linked statically"
+owner = "tinyBigGAMES"
+license = "MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception"
+library = "cgltf"
+official = true
+
+[[package.version]]
+version = "1.0.0"
+minimum_adam_version = "0.4.0"
+library_version = "1.15"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/cgltf-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/cgltf-1.0.0.zip.minisig"
+hash = "adam-tree-v1:48390388d60ca35a1fd2740b8f146342b25da5b305682eb6e8aa1fa5a17e1067"
+
+[[package]]
 name = "ENet"
 description = "ENet bindings: reliable UDP networking for games, linked statically"
 owner = "tinyBigGAMES"
