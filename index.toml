@@ -49,6 +49,22 @@ signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download
 hash = "adam-tree-v1:ad9917042b6bce1a3b068ff212cacf6fe202d95e985129a5a2ddbdd6652537f9"
 
 [[package]]
+name = "GLFW"
+description = "GLFW bindings: windows, OpenGL and Vulkan contexts, input and monitors, linked statically"
+owner = "tinyBigGAMES"
+license = "MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception"
+library = "GLFW"
+official = true
+
+[[package.version]]
+version = "1.0.0"
+minimum_adam_version = "0.4.0"
+library_version = "3.5.1"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/GLFW-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/GLFW-1.0.0.zip.minisig"
+hash = "adam-tree-v1:02fba9ced74746e61430dbd82e9095831e9762a570139e2ecacb895ab193958a"
+
+[[package]]
 name = "MojoAL"
 description = "MojoAL bindings: OpenAL 1.1 3D audio over SDL3, linked statically"
 owner = "tinyBigGAMES"
