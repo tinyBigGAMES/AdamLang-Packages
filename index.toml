@@ -305,8 +305,8 @@ official = true
 version = "1.0.0"
 minimum_adam_version = "0.4.0"
 library_version = "1.13"
-url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_dxt-1.0.0.zip"
-signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_dxt-1.0.0.zip.minisig"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/stb_dxt-1.0.0/stb_dxt-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/stb_dxt-1.0.0/stb_dxt-1.0.0.zip.minisig"
 hash = "adam-tree-v1:1511b3c5685dab302cf6b24a61beb366f6e443cc29d9cb01c620afc0c7f00876"
 
 [[package]]
