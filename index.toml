@@ -262,6 +262,22 @@ signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download
 hash = "adam-tree-v1:d429fe6c175b29a9fe8f1c12a6411edea7f4dfa91eac88b9549c11e8e0fa562b"
 
 [[package]]
+name = "stb_divide"
+description = "stb_divide bindings: integer division and modulus that round the same way on every compiler, linked statically"
+owner = "tinyBigGAMES"
+license = "MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception"
+library = "stb_divide"
+official = true
+
+[[package.version]]
+version = "1.0.0"
+minimum_adam_version = "0.4.0"
+library_version = "1.0"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_divide-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_divide-1.0.0.zip.minisig"
+hash = "adam-tree-v1:75cdead6f5be7926149d71f4773aa7438ac860c87b85d2e5f022597dc6390295"
+
+[[package]]
 name = "TMX"
 description = "Tiled TMX maps read over System.XML: tilesets, tile, object, image and group layers, templates"
 owner = "tinyBigGAMES"
