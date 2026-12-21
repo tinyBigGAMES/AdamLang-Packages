@@ -56,6 +56,22 @@ signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download
 hash = "adam-tree-v1:6dcfcf37e9a79a1651fd007d8f5c814bcfb8e0a8a670c2b67cd1f33564fcbcf9"
 
 [[package]]
+name = "SDL3_mixer"
+description = "SDL3_mixer bindings: sound and music loading, playback and mixing over SDL3 audio"
+owner = "tinyBigGAMES"
+license = "MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception"
+library = "SDL3_mixer"
+official = true
+
+[[package.version]]
+version = "1.0.0"
+minimum_adam_version = "0.4.0"
+library_version = "3.2.6"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/SDL3_mixer-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/SDL3_mixer-1.0.0.zip.minisig"
+hash = "adam-tree-v1:050c183d68f118c052f3a030cd55c64084a4482b884b3919f7038f48b1706708"
+
+[[package]]
 name = "Tweening"
 description = "Back, Elastic and Bounce easing curves and a Tween, built on System.Math"
 owner = "tinyBigGAMES"
