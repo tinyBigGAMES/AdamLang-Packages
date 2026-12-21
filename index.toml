@@ -342,6 +342,22 @@ signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download
 hash = "adam-tree-v1:4e42b802fa2c732ca10c6bd7cac8be22e3fe90878383a55dff01030c880a50ed"
 
 [[package]]
+name = "stb_hexwave"
+description = "stb_hexwave bindings: band-limited audio waveforms, linked statically"
+owner = "tinyBigGAMES"
+license = "MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception"
+library = "stb_hexwave"
+official = true
+
+[[package.version]]
+version = "1.0.0"
+minimum_adam_version = "0.4.0"
+library_version = "0.6"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_hexwave-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_hexwave-1.0.0.zip.minisig"
+hash = "adam-tree-v1:72485c46d67db63196ed4431e0e18ca28bd0af035e5b053afc9445caf94d4346"
+
+[[package]]
 name = "TMX"
 description = "Tiled TMX maps read over System.XML: tilesets, tile, object, image and group layers, templates"
 owner = "tinyBigGAMES"
