@@ -433,8 +433,8 @@ official = true
 version = "1.0.0"
 minimum_adam_version = "0.4.0"
 library_version = "0.6"
-url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_perlin-1.0.0.zip"
-signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_perlin-1.0.0.zip.minisig"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/stb_perlin-1.0.0/stb_perlin-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/stb_perlin-1.0.0/stb_perlin-1.0.0.zip.minisig"
 hash = "adam-tree-v1:9e75cf2e665598c41d12cce7913535c3f6c57cd8fd9386b2d14616705f8c6ea0"
 
 [[package]]
