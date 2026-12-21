@@ -465,8 +465,8 @@ official = true
 version = "1.0.0"
 minimum_adam_version = "0.4.0"
 library_version = "1.28"
-url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_truetype-1.0.0.zip"
-signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_truetype-1.0.0.zip.minisig"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/stb_truetype-1.0.0/stb_truetype-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/stb_truetype-1.0.0/stb_truetype-1.0.0.zip.minisig"
 hash = "adam-tree-v1:1ccacf545b3f24d36c8e9eb91b86b12684c9b5386637528cfbc9edae142c5e66"
 
 [[package]]
