@@ -417,8 +417,8 @@ official = true
 version = "1.0.0"
 minimum_adam_version = "0.4.0"
 library_version = "0.7"
-url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_leakcheck-1.0.0.zip"
-signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_leakcheck-1.0.0.zip.minisig"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/stb_leakcheck-1.0.0/stb_leakcheck-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/stb_leakcheck-1.0.0/stb_leakcheck-1.0.0.zip.minisig"
 hash = "adam-tree-v1:dbceb9c271b806cc3227a59afcdfd6b078198b6a12e955b531d7556806b7566a"
 
 [[package]]
