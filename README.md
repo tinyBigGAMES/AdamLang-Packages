@@ -83,31 +83,31 @@ same two lines from it.
 
 ## 🚀 Submitting a package
 
-1. 🛠️ **Make it.** `adam init <Name> package --license <license> --id github.com/<you>/<Name>
+1. **Make it.** `adam init <Name> package --license <license> --id github.com/<you>/<Name>
    --author <you> --description <text>` makes a package folder: `project.toml`, `src/`, a
    test program `tests/<Name>_tests.adam`, a starter example `examples/hello` and `LICENSE`
    (with Adam's own license, `RUNTIME-EXCEPTION.md` beside it). Write the package and its
    tests; `adam build tests/<Name>_tests.adam -r` runs them.
-2. 📝 **Fill in `project.toml`.** `[package] description` says what it does in one line (with
+2. **Fill in `project.toml`.** `[package] description` says what it does in one line (with
    `library` and `library_version` when it wraps a library). `minimum_adam_version` names the
    oldest Adam release it works with. `paths` must select everything the zip needs, its tests
    and examples too: the check runs the tests from the zip. Native libraries go in
    `lib/<triple>/` and are named in `[targets.<triple>] libraries`.
-3. 📤 **Export.** `adam package export` writes `<Name>-<version>.zip`, says its hash and
+3. **Export.** `adam package export` writes `<Name>-<version>.zip`, says its hash and
    prints the `index.toml` entry for your pull request.
-4. 🌍 **Host the zip.** Attach it anywhere with a stable HTTPS URL, for example a release of
+4. **Host the zip.** Attach it anywhere with a stable HTTPS URL, for example a release of
    your own GitHub repo.
-5. 🔀 **Open a pull request** that adds the entry to `index.toml`, with `url` set to where you
+5. **Open a pull request** that adds the entry to `index.toml`, with `url` set to where you
    host the zip and `owner` set to your GitHub user name. Change nothing else.
-6. 🧪 **The check** runs on Windows and Linux: it fetches your zip the way a user's project
+6. **The check** runs on Windows and Linux: it fetches your zip the way a user's project
    would (size limits, safe unpack, the hash proven), checks the rules below and that the
    entry matches the zip's `project.toml`, runs `adam check` on every unit, and builds and
    runs your test program from the zip. It does this with every Adam release that meets your
    `minimum_adam_version`: that release itself and the latest. A minimum naming an Adam that
    has no release yet is held until that release ships.
-7. 🎉 **Merge.** Once a maintainer merges it, the zip is copied onto this repo's release
+7. **Merge.** Once a maintainer merges it, the zip is copied onto this repo's release
    `<Name>-<version>` and the entry's `url` points there. Same hash, so nothing breaks.
-8. 🔁 **New versions.** Bump `[project] version`, export, host, and open a pull request adding
+8. **New versions.** Bump `[project] version`, export, host, and open a pull request adding
    only a new `[[package.version]]` under your package. Only its owner (or a maintainer)
    adds versions to a package.
 
