@@ -47,9 +47,9 @@ same two lines from it.
 <!-- packages:begin (made by .github/scripts/readme_table.py from index.toml) -->
 | Package | Version | Wraps | What it does | Owner | License |
 |---|---|---|---|---|---|
-| SDL3 | 0.1.0 | SDL3 3.4.22 | SDL3 bindings: windows, input, audio, GPU and 2D rendering, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
+| SDL3 | 1.0.0 | SDL3 3.4.22 | SDL3 bindings: windows, input, audio, GPU and 2D rendering, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
 | Tweening | 0.1.1 | - | Back, Elastic and Bounce easing curves and a Tween, built on System.Math | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| zstd | 1.0.0 | zstd 1.6.0 | zstd bindings: Zstandard fast lossless compression, multithreaded, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
+| zstd | 1.1.0 | zstd 1.6.0 | zstd bindings: Zstandard fast lossless compression, multithreaded, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
 <!-- packages:end -->
 
 ## 🚀 Submitting a package
