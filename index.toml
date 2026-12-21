@@ -241,8 +241,8 @@ official = true
 version = "1.0.0"
 minimum_adam_version = "0.4.0"
 library_version = "3.55.0"
-url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/SQLite-1.0.0.zip"
-signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/SQLite-1.0.0.zip.minisig"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/SQLite-1.0.0/SQLite-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/SQLite-1.0.0/SQLite-1.0.0.zip.minisig"
 hash = "adam-tree-v1:9fc0a04cfca3af834eb3bf66acf52d6f2d7cd6149e965a782909b2e43c88bdf7"
 
 [[package]]
