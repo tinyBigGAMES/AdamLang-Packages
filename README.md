@@ -8,7 +8,7 @@
   <a href="https://www.facebook.com/groups/adamlang"><img src="https://img.shields.io/badge/Facebook-AdamLang-1877F2?style=for-the-badge&amp;logo=facebook&amp;logoColor=white" alt="Join the Facebook group"></a>
 </p>
 
-# AdamLang-Packages
+# 📦 AdamLang-Packages
 
 The package index for the [Adam programming language](https://adamlang.org): `index.toml`
 lists every package and release that `adam package search` finds and
@@ -16,7 +16,7 @@ lists every package and release that `adam package search` finds and
 files and binaries live in its release zip, made by `adam package export` and hosted here as a
 GitHub release `<name>-<version>`.
 
-## How it works
+## ⚙️ How it works
 
 Adam has no central registry it depends on. A project names a dependency by an HTTPS URL to a
 zip and the content hash of what is inside it:
@@ -27,22 +27,22 @@ url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/physi
 hash = "adam-tree-v1:<64 lowercase hex digits>"
 ```
 
-The hash is SHA-256 over the package's files, not the zip's bytes, so a package always means
+🔒 The hash is SHA-256 over the package's files, not the zip's bytes, so a package always means
 exactly the same code. The index only saves you typing: `adam package add physics` writes the
 same two lines from it.
 
-## Official, endorsed, or any URL
+## 🏷️ Official, endorsed, or any URL
 
-- **Official**: made by the Adam maintainers (tinyBigGAMES). `adam package search` marks it
+- ⭐ **Official**: made by the Adam maintainers (tinyBigGAMES). `adam package search` marks it
   `[official]` and lists it first. Each official release zip is also signed with Adam's
   release key: its `.minisig` sits beside the zip on the release.
-- **Endorsed**: any other package in the index. Its release was reviewed and checked (below)
+- ✅ **Endorsed**: any other package in the index. Its release was reviewed and checked (below)
   and its zip is hosted here, so it never goes away. Search shows it `by <owner>`.
-- **Any URL**: a package does not have to be in the index at all.
+- 🌐 **Any URL**: a package does not have to be in the index at all.
   `adam package add <url> --hash <hash>` takes a zip from anywhere; the hash still proves
   its files.
 
-## Packages
+## 📚 Packages
 
 <!-- packages:begin (made by .github/scripts/readme_table.py from index.toml) -->
 | Package | Version | Wraps | What it does | Owner | License |
@@ -52,53 +52,97 @@ same two lines from it.
 | zstd | 1.0.0 | zstd 1.6.0 | zstd bindings: Zstandard fast lossless compression, multithreaded, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
 <!-- packages:end -->
 
-## Submitting a package
+## 🚀 Submitting a package
 
-1. **Make it.** `adam init <Name> package --license <license> --id github.com/<you>/<Name>
+1. 🛠️ **Make it.** `adam init <Name> package --license <license> --id github.com/<you>/<Name>
    --author <you> --description <text>` makes a package folder: `project.toml`, `src/`, a
-   test program `tests/<Name>_tests.adam` and `LICENSE`. Write the package and its tests;
-   `adam build tests/<Name>_tests.adam -r` runs them.
-2. **Fill in `project.toml`.** `[package] description` says what it does in one line (with
-   `library` and `library_version` when it wraps a library). `paths` must select everything
-   the zip needs, its tests too: the check runs them from the zip. Native libraries go in
+   test program `tests/<Name>_tests.adam`, a starter example `examples/hello` and `LICENSE`
+   (with Adam's own license, `RUNTIME-EXCEPTION.md` beside it). Write the package and its
+   tests; `adam build tests/<Name>_tests.adam -r` runs them.
+2. 📝 **Fill in `project.toml`.** `[package] description` says what it does in one line (with
+   `library` and `library_version` when it wraps a library). `minimum_adam_version` names the
+   oldest Adam release it works with. `paths` must select everything the zip needs, its tests
+   and examples too: the check runs the tests from the zip. Native libraries go in
    `lib/<triple>/` and are named in `[targets.<triple>] libraries`.
-3. **Export.** `adam package export` writes `<Name>-<version>.zip` and says its hash; from
-   adam 0.4.0 on it also prints the `index.toml` entry for your pull request.
-4. **Host the zip.** Attach it anywhere with a stable HTTPS URL, for example a release of
+3. 📤 **Export.** `adam package export` writes `<Name>-<version>.zip`, says its hash and
+   prints the `index.toml` entry for your pull request.
+4. 🌍 **Host the zip.** Attach it anywhere with a stable HTTPS URL, for example a release of
    your own GitHub repo.
-5. **Open a pull request** that adds the entry to `index.toml`, with `url` set to where you
+5. 🔀 **Open a pull request** that adds the entry to `index.toml`, with `url` set to where you
    host the zip and `owner` set to your GitHub user name. Change nothing else.
-6. **The check** runs on Windows and Linux with the official Adam release: it fetches your
-   zip the way a user's project would (size limits, safe unpack, the hash proven), checks
-   the rules below and that the entry matches the zip's `project.toml`, runs `adam check`
-   on every unit, and builds and runs your test program from the zip.
-7. **Merge.** Once a maintainer merges it, the zip is copied onto this repo's release
+6. 🧪 **The check** runs on Windows and Linux: it fetches your zip the way a user's project
+   would (size limits, safe unpack, the hash proven), checks the rules below and that the
+   entry matches the zip's `project.toml`, runs `adam check` on every unit, and builds and
+   runs your test program from the zip. It does this with every Adam release that meets your
+   `minimum_adam_version`: that release itself and the latest. A minimum naming an Adam that
+   has no release yet is held until that release ships.
+7. 🎉 **Merge.** Once a maintainer merges it, the zip is copied onto this repo's release
    `<Name>-<version>` and the entry's `url` points there. Same hash, so nothing breaks.
-8. **New versions.** Bump `[project] version`, export, host, and open a pull request adding
+8. 🔁 **New versions.** Bump `[project] version`, export, host, and open a pull request adding
    only a new `[[package.version]]` under your package. Only its owner (or a maintainer)
    adds versions to a package.
 
-## The rules
+## 🔢 Versions
+
+A package's `version` is its own API's, by [semantic versioning](https://semver.org): MAJOR for
+a change that breaks callers, MINOR for an addition, PATCH for a fix. `adam init` starts it at
+`1.0.0`. `library_version` records the release of the library it wraps and moves on its own:
+wrapping a newer library is not by itself a new MAJOR.
+
+## 🎮 Examples in a package
+
+A package can ship its own examples in `examples/`, beside `tests/`. Each example is a small
+project of its own that names the package by path:
+
+```toml
+[dependencies.physics]
+path = "../.."
+```
+
+so it builds against the package's own files. Include `examples` in `paths`; `adam package
+export` leaves out each example's build output, `.adam` folder and `project.lock`.
+
+## 🔗 A package that uses another package
+
+Name the dependency once, in its final form: the URL of its published release and its hash,
+exactly as any project would. Publish the dependency first; the check fetches it like
+everything else, so a dependency that is not published yet fails the check.
+
+## ⏭️ Tests that need a GPU, a window or audio
+
+A test that needs what a machine may lack says so with `when` after its name:
+
+```adam
+test "draws a frame" when GPUReady() begin
+  ...
+end;
+```
+
+The check machines may lack them, so such a test is reported `NOT RUN` there with its
+condition, and only failed tests fail the check. On your own machine,
+run the tests with `-- --all-must-run` and a test not run fails instead.
+
+## 📏 The rules
 
 Every release:
 
-- uses an open-source license that allows redistribution, named in its `project.toml`
+- 📜 uses an open-source license that allows redistribution, named in its `project.toml`
   (`license`) and in a `LICENSE` file;
-- says what it does in one line (`description`);
-- names its units with its own prefix (its `[project]` name), so two packages never clash;
-- ships a test program `tests/<name>_tests.adam` with `@unitTestMode on;` inside its zip, its
+- 💬 says what it does in one line (`description`);
+- 🏷️ names its units with its own prefix (its `[project]` name), so two packages never clash;
+- 🧪 ships a test program `tests/<name>_tests.adam` with `@unitTestMode on;` inside its zip, its
   test blocks proving the package (its exit code is the number of failed tests);
-- holds every library its `[targets.<triple>]` tables name;
-- matches its index entry: name, version, description, library, library_version and license
-  are what its `project.toml` says.
+- 📦 holds every library its `[targets.<triple>]` tables name;
+- 🎯 matches its index entry: name, version, description, library, library_version, license
+  and minimum_adam_version are what its `project.toml` says.
 
 And the index:
 
-- a published release never changes: its `url`, `hash` and `signature` stay as they are;
-- a new package's `owner` is the author of its pull request;
-- `owner` and `official` are set only by the maintainers (`.github/MAINTAINERS`), and
+- 🔒 a published release never changes: its `url`, `hash` and `signature` stay as they are;
+- 👤 a new package's `owner` is the author of its pull request;
+- 🛡️ `owner` and `official` are set only by the maintainers (`.github/MAINTAINERS`), and
   `official` only from a branch of this repo, never a fork;
-- a zip stays within the download limits adam sets for every package (`max_zip_mib` and the
+- 📐 a zip stays within the download limits adam sets for every package (`max_zip_mib` and the
   others): the check fetches it with them.
 
 The repo itself (this README, the index, the workflows) is under the Mozilla Public License 2.0.
