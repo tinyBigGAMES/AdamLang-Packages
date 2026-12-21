@@ -358,6 +358,22 @@ signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download
 hash = "adam-tree-v1:72485c46d67db63196ed4431e0e18ca28bd0af035e5b053afc9445caf94d4346"
 
 [[package]]
+name = "stb_image"
+description = "stb_image bindings: an image loader (JPEG, PNG, TGA, BMP, PSD, GIF, HDR, PIC, PNM), linked statically"
+owner = "tinyBigGAMES"
+license = "MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception"
+library = "stb_image"
+official = true
+
+[[package.version]]
+version = "1.0.0"
+minimum_adam_version = "0.4.0"
+library_version = "2.34"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_image-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_image-1.0.0.zip.minisig"
+hash = "adam-tree-v1:7f38659ab4b7e49b210beb16b8d6a26d670388cba1567dff562ff33041b9d514"
+
+[[package]]
 name = "TMX"
 description = "Tiled TMX maps read over System.XML: tilesets, tile, object, image and group layers, templates"
 owner = "tinyBigGAMES"
