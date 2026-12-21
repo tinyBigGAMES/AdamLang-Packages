@@ -321,8 +321,8 @@ official = true
 version = "1.0.0"
 minimum_adam_version = "0.4.0"
 library_version = "1.2"
-url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_easy_font-1.0.0.zip"
-signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_easy_font-1.0.0.zip.minisig"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/stb_easy_font-1.0.0/stb_easy_font-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/stb_easy_font-1.0.0/stb_easy_font-1.0.0.zip.minisig"
 hash = "adam-tree-v1:720d0099f3493779c6fc929edeae02f4431dd8e93a3f111712ea806223f2d992"
 
 [[package]]
