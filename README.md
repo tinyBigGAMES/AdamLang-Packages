@@ -48,6 +48,7 @@ same two lines from it.
 | Package | Version | Wraps | What it does | Owner | License |
 |---|---|---|---|---|---|
 | Box2D | 1.0.0 | Box2D 3.2.0 | Box2D bindings: a 2D rigid body physics engine for games, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
+| cgltf | 1.0.0 | cgltf 1.15 | cgltf bindings: glTF 2.0 loading and writing, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
 | ENet | 1.0.0 | ENet 1.3.18 | ENet bindings: reliable UDP networking for games, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
 | GLFW | 1.0.0 | GLFW 3.5.1 | GLFW bindings: windows, OpenGL and Vulkan contexts, input and monitors, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
 | LDTK | 1.0.0 | - | LDtk projects read over System.JSON: worlds, levels, IntGrid, tile, auto-layer and entity layers, fields, tilesets, enums | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |

@@ -44,8 +44,8 @@ official = true
 version = "1.0.0"
 minimum_adam_version = "0.4.0"
 library_version = "1.15"
-url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/cgltf-1.0.0.zip"
-signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/cgltf-1.0.0.zip.minisig"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/cgltf-1.0.0/cgltf-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/cgltf-1.0.0/cgltf-1.0.0.zip.minisig"
 hash = "adam-tree-v1:48390388d60ca35a1fd2740b8f146342b25da5b305682eb6e8aa1fa5a17e1067"
 
 [[package]]
