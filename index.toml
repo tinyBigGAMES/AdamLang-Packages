@@ -449,8 +449,8 @@ official = true
 version = "1.0.0"
 minimum_adam_version = "0.4.0"
 library_version = "1.02"
-url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_rect_pack-1.0.0.zip"
-signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_rect_pack-1.0.0.zip.minisig"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/stb_rect_pack-1.0.0/stb_rect_pack-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/stb_rect_pack-1.0.0/stb_rect_pack-1.0.0.zip.minisig"
 hash = "adam-tree-v1:a8e1fdf2b34c0b3c9360a25eb9096cdb18019c5ae54a31bf43abcc312a4b6d3c"
 
 [[package]]
