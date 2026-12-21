@@ -278,6 +278,22 @@ signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download
 hash = "adam-tree-v1:75cdead6f5be7926149d71f4773aa7438ac860c87b85d2e5f022597dc6390295"
 
 [[package]]
+name = "stb_ds"
+description = "stb_ds bindings: typesafe dynamic arrays and hash maps, linked statically"
+owner = "tinyBigGAMES"
+license = "MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception"
+library = "stb_ds"
+official = true
+
+[[package.version]]
+version = "1.0.0"
+minimum_adam_version = "0.4.0"
+library_version = "0.98"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_ds-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_ds-1.0.0.zip.minisig"
+hash = "adam-tree-v1:077f5e31b4ec7361a968707917f726189abd0842abafe90a7504c0dcdc987941"
+
+[[package]]
 name = "TMX"
 description = "Tiled TMX maps read over System.XML: tilesets, tile, object, image and group layers, templates"
 owner = "tinyBigGAMES"
