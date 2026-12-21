@@ -44,8 +44,8 @@ official = true
 version = "1.0.0"
 minimum_adam_version = "0.4.0"
 library_version = "1.3.18"
-url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/ENet-1.0.0.zip"
-signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/ENet-1.0.0.zip.minisig"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/ENet-1.0.0/ENet-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/ENet-1.0.0/ENet-1.0.0.zip.minisig"
 hash = "adam-tree-v1:ad9917042b6bce1a3b068ff212cacf6fe202d95e985129a5a2ddbdd6652537f9"
 
 [[package]]
