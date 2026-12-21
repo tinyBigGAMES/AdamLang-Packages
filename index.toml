@@ -17,6 +17,22 @@
 format = 1
 
 [[package]]
+name = "Box2D"
+description = "Box2D bindings: a 2D rigid body physics engine for games, linked statically"
+owner = "tinyBigGAMES"
+license = "MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception"
+library = "Box2D"
+official = true
+
+[[package.version]]
+version = "1.0.0"
+minimum_adam_version = "0.4.0"
+library_version = "3.2.0"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/Box2D-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/Box2D-1.0.0.zip.minisig"
+hash = "adam-tree-v1:4d1286d5ce54b22140bd79b953c098f3af64465d8342eaf502e3a9275ca81678"
+
+[[package]]
 name = "MojoAL"
 description = "MojoAL bindings: OpenAL 1.1 3D audio over SDL3, linked statically"
 owner = "tinyBigGAMES"
