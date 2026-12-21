@@ -72,6 +72,22 @@ signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download
 hash = "adam-tree-v1:050c183d68f118c052f3a030cd55c64084a4482b884b3919f7038f48b1706708"
 
 [[package]]
+name = "SDL_gp"
+description = "SDL_gp bindings: a fast 2D painter over SDL3's GPU API, linked statically"
+owner = "tinyBigGAMES"
+license = "MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception"
+library = "SDL_gp"
+official = true
+
+[[package.version]]
+version = "1.0.0"
+minimum_adam_version = "0.4.0"
+library_version = "2edc83213b19"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/SDL_gp-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/SDL_gp-1.0.0.zip.minisig"
+hash = "adam-tree-v1:d793446ef6a17855f90152f46588ef287ef441a36392ddc8ae65360cab638725"
+
+[[package]]
 name = "Tweening"
 description = "Back, Elastic and Bounce easing curves and a Tween, built on System.Math"
 owner = "tinyBigGAMES"
