@@ -130,8 +130,8 @@ hash = "adam-tree-v1:9f7b8743e157e8a59ca7d48656817309a56c51b10248f7026dc063e3fb0
 version = "1.1.0"
 minimum_adam_version = "0.4.1"
 library_version = "b13360"
-url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/llama-1.1.0.zip"
-signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/llama-1.1.0.zip.minisig"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/llama-1.1.0/llama-1.1.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/llama-1.1.0/llama-1.1.0.zip.minisig"
 hash = "adam-tree-v1:fff2f6a463466d53975dce3ace77c547fe7c3a6811e8621bd87f0b0ba7068821"
 
 [[package]]
