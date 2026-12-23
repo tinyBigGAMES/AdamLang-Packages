@@ -417,8 +417,8 @@ hash = "adam-tree-v1:2c099b30a07adf5947552ae588b0a8abe5ae26b559aede9308d6071c121
 version = "1.0.1"
 minimum_adam_version = "0.4.0"
 library_version = "0.3"
-url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_include-1.0.1.zip"
-signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/stb_include-1.0.1.zip.minisig"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/stb_include-1.0.1/stb_include-1.0.1.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/stb_include-1.0.1/stb_include-1.0.1.zip.minisig"
 hash = "adam-tree-v1:e295bd378fbfd14a1b31179d856bbef786e3cd52b73e41d994822dcebdaa500c"
 
 [[package]]
