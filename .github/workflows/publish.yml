@@ -14,7 +14,11 @@
 # The same hash holds before and after: a project pinning the first url keeps working.
 # It pushes to main as the AdamLang Publisher GitHub App (its token from the repo's
 # PUBLISHER_CLIENT_ID variable and PUBLISHER_APP_KEY secret), the one actor main's ruleset
-# lets past its required checks; that push runs publish again, which finds nothing pending.
+# lets past its required checks; that push runs publish again, which finds nothing pending
+# and fetches no Adam.
+#   keep     after a run that had something to publish: main's Actions cache is given each Adam
+#            release the checks test with, both targets, so the next pull request's checks
+#            (which see main's cache, never each other's) download none
 
 name: publish
 
@@ -36,6 +40,8 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    outputs:
+      adams: ${{ steps.pending.outputs.adams }}
     steps:
       # The App's token, contents write only: what pushes to main and makes the releases
       - uses: actions/create-github-app-token@v3
@@ -50,7 +56,24 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - uses: ./.github/actions/fetch-adam
+      # What there is to publish, and the Adam releases its checks used ([] = nothing)
+      - id: pending
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python .github/scripts/index_publish.py pending > "$RUNNER_TEMP/pending.json"
+          latest="$(gh api repos/tinyBigGAMES/AdamLang/releases/latest --jq .tag_name)"
+          python -c 'import json, sys
+          sys.path.insert(0, ".github/scripts")
+          import pkgindex
+          found = json.load(open(sys.argv[1], encoding="utf-8"))
+          print(json.dumps(pkgindex.adam_versions(found, sys.argv[2]) if found else []))' \
+            "$RUNNER_TEMP/pending.json" "$latest" > "$RUNNER_TEMP/adams.json"
+          echo "adams=$(cat "$RUNNER_TEMP/adams.json")" >> "$GITHUB_OUTPUT"
+      - if: steps.pending.outputs.adams != '[]'
+        uses: ./.github/actions/fetch-adam
         with:
           triple: x86_64-linux-gnu
           folder: adam
@@ -69,10 +92,10 @@ jobs:
           gh auth setup-git
           git config user.name "adamlang-publisher[bot]"
           git config user.email "371200567+adamlang-publisher[bot]@users.noreply.github.com"
-          python .github/scripts/index_publish.py pending | python -c 'import json, sys
+          python -c 'import json, sys
           for r in json.load(sys.stdin):
               print(r["name"], r["version"], r["url"], r["hash"], r["signature"] or "-")' \
-            > "$RUNNER_TEMP/pending.txt"
+            < "$RUNNER_TEMP/pending.json" > "$RUNNER_TEMP/pending.txt"
           touch "$RUNNER_TEMP/hosted.txt"
           while read -r name version url hash signature; do
             tag="$name-$version"
@@ -135,3 +158,20 @@ jobs:
           done
           echo "::error::the releases are hosted but index.toml could not be pushed: main kept moving"
           exit 1
+
+  keep:
+    needs: publish
+    if: needs.publish.outputs.adams != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        adam: ${{ fromJSON(needs.publish.outputs.adams) }}
+        triple: [x86_64-windows-gnu, x86_64-linux-gnu]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/fetch-adam
+        with:
+          triple: ${{ matrix.triple }}
+          version: ${{ matrix.adam }}
+          folder: adam
