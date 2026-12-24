@@ -5,6 +5,9 @@
 # fetch-adam: the official Adam release zip for one target, its sha256 and its
 # minisign signature checked against Adam's public key, unpacked into a folder.
 # Runs on ubuntu (minisign from apt). A zip that fails either check stops the job.
+# The zip comes from this repo's Actions cache when it is there, so a check does not download
+# Adam again (and Adam's download counts are people's). Only a run on main saves it: what a
+# pull request saves is seen by that pull request alone. Both checks run on every use.
 
 name: fetch-adam
 description: Fetch the official Adam release for a target, check its sha256 and minisign signature, unpack it
@@ -24,17 +27,15 @@ inputs:
 outputs:
   version:
     description: the release tag that was fetched
-    value: ${{ steps.fetch.outputs.version }}
+    value: ${{ steps.name.outputs.version }}
 
 runs:
   using: composite
   steps:
-    - id: fetch
+    - id: name
       shell: bash
       env:
         GH_TOKEN: ${{ github.token }}
-        # Adam's release signing key (release notes, File Integrity)
-        ADAM_PUBLIC_KEY: RWSLGfwSOWByrazkUwTzwlJ3rozKvaSnr3KT2aS/hSPDSLzUTPgj/m2X
       run: |
         set -euo pipefail
         version="${{ inputs.version }}"
@@ -46,12 +47,35 @@ runs:
           x86_64-linux-gnu)   zip="Adam-${version}-x86_64-linux.zip" ;;
           *) echo "unknown triple '${{ inputs.triple }}'"; exit 1 ;;
         esac
+        echo "version=$version" >> "$GITHUB_OUTPUT"
+        echo "zip=$zip" >> "$GITHUB_OUTPUT"
+    # The folder is part of what a cache is found by: the same one here and in the save below
+    - id: kept
+      uses: actions/cache/restore@v6
+      with:
+        path: ${{ runner.temp }}/adam-release/${{ inputs.triple }}
+        key: adam-release-${{ steps.name.outputs.version }}-${{ inputs.triple }}
+    - shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        # Adam's release signing key (release notes, File Integrity)
+        ADAM_PUBLIC_KEY: RWSLGfwSOWByrazkUwTzwlJ3rozKvaSnr3KT2aS/hSPDSLzUTPgj/m2X
+      run: |
+        set -euo pipefail
+        version="${{ steps.name.outputs.version }}"
+        zip="${{ steps.name.outputs.zip }}"
+        work="$RUNNER_TEMP/adam-release/${{ inputs.triple }}"
         if ! command -v minisign >/dev/null; then
           sudo apt-get update -q && sudo apt-get install -y -q minisign
         fi
-        work="$(mktemp -d)"
-        gh release download "$version" -R tinyBigGAMES/AdamLang -D "$work" \
-          -p "$zip" -p "$zip.sha256" -p "$zip.minisig"
+        if [ "${{ steps.kept.outputs.cache-hit }}" = "true" ]; then
+          echo "Adam $version for ${{ inputs.triple }}: this repo's kept copy"
+        else
+          echo "Adam $version for ${{ inputs.triple }}: downloaded"
+          mkdir -p "$work"
+          gh release download "$version" -R tinyBigGAMES/AdamLang -D "$work" --clobber \
+            -p "$zip" -p "$zip.sha256" -p "$zip.minisig"
+        fi
         (cd "$work" && sha256sum -c "$zip.sha256")
         minisign -Vm "$work/$zip" -P "$ADAM_PUBLIC_KEY"
         mkdir -p "${{ inputs.folder }}"
@@ -60,4 +84,8 @@ runs:
         if [ -f "${{ inputs.folder }}/bin/adam" ]; then
           chmod +x "${{ inputs.folder }}/bin/adam" "${{ inputs.folder }}/bin/adamtest"
         fi
-        echo "version=$version" >> "$GITHUB_OUTPUT"
+    - if: github.ref == 'refs/heads/main' && steps.kept.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v6
+      with:
+        path: ${{ runner.temp }}/adam-release/${{ inputs.triple }}
+        key: adam-release-${{ steps.name.outputs.version }}-${{ inputs.triple }}

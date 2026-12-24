@@ -5,7 +5,8 @@
 # index_publish.py, what publish.yml runs once a pull request's index.toml is on main:
 #   pending [--root <dir>]
 #     prints, as JSON, every release whose url is not yet its zip on this repo's release
-#     <name>-<version> (name, version, url, hash, signature): the ones to copy here
+#     <name>-<version> (name, version, url, hash, signature, minimum_adam_version): the ones
+#     to copy here
 #   set <name> <version> [--root <dir>]
 #     points that release at its copy here: url = .../releases/download/<name>-<version>/
 #     <name>-<version>.zip, and signature (when it has one) = the same with .minisig;
@@ -34,6 +35,7 @@ def pending(root: Path) -> list:
                     "url": record["url"],
                     "hash": record["hash"],
                     "signature": record.get("signature", ""),
+                    "minimum_adam_version": record.get("minimum_adam_version", ""),
                 })
     return found
 
