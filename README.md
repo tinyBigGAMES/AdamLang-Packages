@@ -53,6 +53,7 @@ list says who made them; a package's license is in its zip and in `index.toml`.
 |---|---|---|
 | [Box2D](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/Box2D-1.0.0) | A 2D rigid body physics engine for games | 1.0.0 |
 | [cgltf](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/cgltf-1.0.0) | glTF 2.0 loading and writing | 1.0.0 |
+| [Emerge](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/Emerge-1.0.0) | A mind for any program that chooses again and again: tell it what it can do and how it went, and it learns what works | 1.0.0 |
 | [ENet](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/ENet-1.0.0) | Reliable UDP networking for games | 1.0.0 |
 | [flecs](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/flecs-1.0.0) | A fast entity component system | 1.0.0 |
 | [GLFW](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/GLFW-1.0.0) | windows, OpenGL and Vulkan contexts, input and monitors | 1.0.0 |

@@ -58,8 +58,8 @@ official = true
 [[package.version]]
 version = "1.0.0"
 minimum_adam_version = "0.5.0"
-url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/Emerge-1.0.0.zip"
-signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/Emerge-1.0.0.zip.minisig"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/Emerge-1.0.0/Emerge-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/Emerge-1.0.0/Emerge-1.0.0.zip.minisig"
 hash = "adam-tree-v1:7eccc3088ac2cc4b8d45922576eb26253ed89d6c39355b38e37ee95c273984a3"
 
 [[package]]
