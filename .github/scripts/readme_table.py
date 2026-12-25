@@ -2,15 +2,15 @@
 # Copyright (c) 2026-present tinyBigGAMES(tm) LLC. All Rights Reserved.
 # SPDX-License-Identifier: MPL-2.0
 # ---
-# readme_table.py [--check] [--root <dir>]: writes README.md's package table from index.toml,
-# so the README always says what `adam package search` finds. One row per [[package]],
-# official packages first, then by name: the package, the release `adam package add <name>`
-# takes (its newest full release in SemVer order; with pre-releases only, the newest of
-# them, as adam package search shows it), the library it wraps with that release's
-# library_version, its description, its owner (official: made by the maintainers) and its
-# license. The table sits between the README's two marker lines. --check writes nothing:
-# exit 1 when the README's table differs (the diff is printed). Exit 1 also on an index it
-# cannot read.
+# readme_table.py [--check] [--root <dir>]: writes README.md's package lists from index.toml,
+# so the README always says what `adam package search` finds. One row per [[package]], by name:
+# the package (a link to its release), what it does (its description, without the words every
+# binding repeats) and the release `adam package add <name>` takes (its newest full release in
+# SemVer order; with pre-releases only, the newest of them, as adam package search shows it).
+# Official packages come first; a family of at least FAMILY_SIZE packages (`stb_`) folds into a
+# list of its own; endorsed packages follow, each with its owner. The lists sit between the
+# README's two marker lines. --check writes nothing: exit 1 when the README's lists differ (the
+# diff is printed). Exit 1 also on an index it cannot read.
 
 import argparse
 import difflib
@@ -21,11 +21,10 @@ import pkgindex
 
 BEGIN = "<!-- packages:begin (made by .github/scripts/readme_table.py from index.toml) -->"
 END = "<!-- packages:end -->"
-HEADER = [
-    "| Package | Version | Wraps | What it does | Owner | License |",
-    "|---|---|---|---|---|---|",
-]
-EMPTY_ROW = "| *none yet* | | | | | |"
+RELEASES = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/"
+HEADER = ["| Package | What it does | Version |", "|---|---|---|"]
+OWNED_HEADER = ["| Package | What it does | Version | By |", "|---|---|---|---|"]
+FAMILY_SIZE = 5
 
 
 def cell(text: str) -> str:
@@ -34,28 +33,50 @@ def cell(text: str) -> str:
     return folded.replace("|", "\\|")
 
 
+def summary(name: str, description: str) -> str:
+    """The description as a row shows it: "<name> bindings: " and ", linked statically" say
+    the same in nearly every row."""
+    text = description.removesuffix(", linked statically")
+    for start in (f"{name} bindings: ", f"{name}: "):
+        text = text.removeprefix(start)
+    # a sentence starts with a capital, a name written small (glTF, llama.cpp) stays as it is
+    first = text.split(" ")[0]
+    if first.isalpha() and first.islower():
+        text = text[:1].upper() + text[1:]
+    return text
+
+
+def row(entry: dict, owned: bool) -> str:
+    version = pkgindex.headline(entry)["version"]
+    release = f"{RELEASES}{entry['name']}-{version}"
+    line = (f"| [{cell(entry['name'])}]({release}) | {cell(summary(entry['name'], entry['description']))} "
+            f"| {cell(version)} |")
+    if owned:
+        line += f" [{cell(entry['owner'])}](https://github.com/{entry['owner']}) |"
+    return line
+
+
 def table_rows(root: Path) -> list:
     _, packages = pkgindex.load((root / "index.toml").read_text(encoding="utf-8"))
-    rows = []
-    for entry in packages:
-        newest = pkgindex.headline(entry)
-        library = entry.get("library", "")
-        if library:
-            wraps = f"{library} {newest.get('library_version', '')}".strip()
-        else:
-            wraps = "-"
-        official = entry.get("official", False)
-        owner = f"[{cell(entry['owner'])}](https://github.com/{entry['owner']})"
-        if official:
-            owner += " (official)"
-        # official first (0 sorts above 1), then by name
-        rows.append(((0 if official else 1, entry["name"].lower()),
-                     f"| {cell(entry['name'])} | {cell(newest['version'])} | {cell(wraps)} "
-                     f"| {cell(entry['description'])} | {owner} | {cell(entry['license'])} |"))
-    rows.sort()
-    lines = [line for _, line in rows]
-    if not lines:
-        lines.append(EMPTY_ROW)
+    if not packages:
+        return ["*None yet.*"]
+    packages = sorted(packages, key=lambda entry: entry["name"].lower())
+    official = [entry for entry in packages if entry.get("official", False)]
+    endorsed = [entry for entry in packages if not entry.get("official", False)]
+    families = {}
+    for entry in official:
+        if "_" in entry["name"]:
+            families.setdefault(entry["name"].split("_")[0], []).append(entry)
+    families = {name: found for name, found in families.items() if len(found) >= FAMILY_SIZE}
+    folded = {entry["name"] for found in families.values() for entry in found}
+    lines = [""]
+    if official:
+        lines += HEADER + [row(entry, False) for entry in official if entry["name"] not in folded] + [""]
+    for name, found in sorted(families.items()):
+        lines += ["<details>", f"<summary><b>The {name} libraries</b> ({len(found)} packages)</summary>", ""]
+        lines += HEADER + [row(entry, False) for entry in found] + ["", "</details>", ""]
+    if endorsed:
+        lines += ["**Endorsed**", ""] + OWNED_HEADER + [row(entry, True) for entry in endorsed] + [""]
     return lines
 
 
@@ -67,12 +88,12 @@ def replace_table(readme_text: str, rows: list) -> str:
     end = lines.index(END)
     if end < begin:
         raise pkgindex.Finding("README.md: the end marker comes before the begin marker")
-    generated = [BEGIN] + HEADER + rows + [END]
+    generated = [BEGIN] + rows + [END]
     return "\n".join(lines[:begin] + generated + lines[end + 1:])
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Write README.md's package table from index.toml.")
+    parser = argparse.ArgumentParser(description="Write README.md's package lists from index.toml.")
     parser.add_argument("--check", action="store_true", help="write nothing; exit 1 when the table differs")
     parser.add_argument("--root", default=str(Path(__file__).resolve().parents[2]),
                         help="the repo's root (default: two folders above .github/scripts)")
