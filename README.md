@@ -44,41 +44,54 @@ same two lines from it.
 
 ## 📚 Packages
 
+Each name links to its release. All of them are official, made by the Adam maintainers, unless a
+list says who made them; a package's license is in its zip and in `index.toml`.
+
 <!-- packages:begin (made by .github/scripts/readme_table.py from index.toml) -->
-| Package | Version | Wraps | What it does | Owner | License |
-|---|---|---|---|---|---|
-| Box2D | 1.0.0 | Box2D 3.2.0 | Box2D bindings: a 2D rigid body physics engine for games, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| cgltf | 1.0.0 | cgltf 1.15 | cgltf bindings: glTF 2.0 loading and writing, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| ENet | 1.0.0 | ENet 1.3.18 | ENet bindings: reliable UDP networking for games, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| flecs | 1.0.0 | flecs 4.2.0 | flecs bindings: a fast entity component system, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| GLFW | 1.0.0 | GLFW 3.5.1 | GLFW bindings: windows, OpenGL and Vulkan contexts, input and monitors, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| LDTK | 1.0.0 | - | LDtk projects read over System.JSON: worlds, levels, IntGrid, tile, auto-layer and entity layers, fields, tilesets, enums | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| llama | 1.1.0 | llama b13360 | llama.cpp: run GGUF models (text generation, chat, embeddings, decision models) on a Vulkan GPU or the CPU, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| Lua | 1.0.0 | Lua 5.5.1 | Lua bindings: a powerful, efficient, lightweight, embeddable scripting language, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| miniaudio | 1.0.0 | miniaudio 0.11.26 | miniaudio bindings: audio playback and capture, decoding, mixing and effects, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| MojoAL | 1.0.0 | mojoAL eec0a9f462af | MojoAL bindings: OpenAL 1.1 3D audio over SDL3, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| SDL3 | 1.0.0 | SDL3 3.4.22 | SDL3 bindings: windows, input, audio, GPU and 2D rendering, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| SDL3_mixer | 1.0.0 | SDL3_mixer 3.2.6 | SDL3_mixer bindings: sound and music loading, playback and mixing over SDL3 audio | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| SDL_gp | 1.0.0 | SDL_gp 2edc83213b19 | SDL_gp bindings: a fast 2D painter over SDL3's GPU API, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| SQLite | 1.0.0 | SQLite 3.55.0 | SQLite bindings: a self-contained, serverless, zero-configuration SQL database engine, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| stb_c_lexer | 1.0.0 | stb_c_lexer 0.14 | stb_c_lexer bindings: a lexer for C-like languages, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| stb_divide | 1.0.0 | stb_divide 1.0 | stb_divide bindings: integer division and modulus that round the same way on every compiler, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| stb_ds | 1.0.0 | stb_ds 0.98 | stb_ds bindings: typesafe dynamic arrays and hash maps, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| stb_dxt | 1.0.0 | stb_dxt 1.13 | stb_dxt bindings: a DXT1 / DXT5 (BC1 / BC3) texture block compressor, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| stb_easy_font | 1.0.0 | stb_easy_font 1.2 | stb_easy_font bindings: a small bitmap font drawn as quads into a vertex buffer, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| stb_herringbone_wang_tile | 1.0.0 | stb_herringbone_wang_tile 0.7 | stb_herringbone_wang_tile bindings: herringbone Wang tile map generation, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| stb_hexwave | 1.0.0 | stb_hexwave 0.6 | stb_hexwave bindings: band-limited audio waveforms, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| stb_image | 1.0.0 | stb_image 2.34 | stb_image bindings: an image loader (JPEG, PNG, TGA, BMP, PSD, GIF, HDR, PIC, PNM), linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| stb_image_write | 1.0.0 | stb_image_write 1.19 | stb_image_write bindings: an image writer (PNG, BMP, TGA, JPEG, HDR), linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| stb_include | 1.0.1 | stb_include 0.3 | stb_include bindings: #include directive processing for text files, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| stb_leakcheck | 1.0.0 | stb_leakcheck 0.7 | stb_leakcheck bindings: allocation tracking that reports the blocks never freed, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| stb_perlin | 1.0.0 | stb_perlin 0.6 | stb_perlin bindings: Perlin noise (plain, ridged, fractal, turbulence), linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| stb_rect_pack | 1.0.0 | stb_rect_pack 1.02 | stb_rect_pack bindings: rectangle packing for texture atlases, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| stb_truetype | 1.0.0 | stb_truetype 1.28 | stb_truetype bindings: TrueType / OpenType font parsing and glyph rasterizing, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| stb_vorbis | 1.0.0 | stb_vorbis 1.25 | stb_vorbis bindings: an Ogg Vorbis audio decoder, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| TMX | 1.0.0 | - | Tiled TMX maps read over System.XML: tilesets, tile, object, image and group layers, templates | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| Tweening | 1.0.0 | - | Back, Elastic and Bounce easing curves and a Tween, built on System.Math | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
-| zstd | 1.1.0 | zstd 1.6.0 | zstd bindings: Zstandard fast lossless compression, multithreaded, linked statically | [tinyBigGAMES](https://github.com/tinyBigGAMES) (official) | MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception |
+
+| Package | What it does | Version |
+|---|---|---|
+| [Box2D](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/Box2D-1.0.0) | A 2D rigid body physics engine for games | 1.0.0 |
+| [cgltf](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/cgltf-1.0.0) | glTF 2.0 loading and writing | 1.0.0 |
+| [ENet](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/ENet-1.0.0) | Reliable UDP networking for games | 1.0.0 |
+| [flecs](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/flecs-1.0.0) | A fast entity component system | 1.0.0 |
+| [GLFW](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/GLFW-1.0.0) | windows, OpenGL and Vulkan contexts, input and monitors | 1.0.0 |
+| [LDTK](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/LDTK-1.0.0) | LDtk projects read over System.JSON: worlds, levels, IntGrid, tile, auto-layer and entity layers, fields, tilesets, enums | 1.0.0 |
+| [llama](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/llama-1.1.0) | llama.cpp: run GGUF models (text generation, chat, embeddings, decision models) on a Vulkan GPU or the CPU | 1.1.0 |
+| [Lua](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/Lua-1.0.0) | A powerful, efficient, lightweight, embeddable scripting language | 1.0.0 |
+| [miniaudio](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/miniaudio-1.0.0) | Audio playback and capture, decoding, mixing and effects | 1.0.0 |
+| [MojoAL](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/MojoAL-1.0.0) | OpenAL 1.1 3D audio over SDL3 | 1.0.0 |
+| [SDL3](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/SDL3-1.0.0) | windows, input, audio, GPU and 2D rendering | 1.0.0 |
+| [SDL3_mixer](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/SDL3_mixer-1.0.0) | Sound and music loading, playback and mixing over SDL3 audio | 1.0.0 |
+| [SDL_gp](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/SDL_gp-1.0.0) | A fast 2D painter over SDL3's GPU API | 1.0.0 |
+| [SQLite](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/SQLite-1.0.0) | A self-contained, serverless, zero-configuration SQL database engine | 1.0.0 |
+| [TMX](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/TMX-1.0.0) | Tiled TMX maps read over System.XML: tilesets, tile, object, image and group layers, templates | 1.0.0 |
+| [Tweening](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/Tweening-1.0.0) | Back, Elastic and Bounce easing curves and a Tween, built on System.Math | 1.0.0 |
+| [zstd](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/zstd-1.1.0) | Zstandard fast lossless compression, multithreaded | 1.1.0 |
+
+<details>
+<summary><b>The stb libraries</b> (15 packages)</summary>
+
+| Package | What it does | Version |
+|---|---|---|
+| [stb_c_lexer](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/stb_c_lexer-1.0.0) | A lexer for C-like languages | 1.0.0 |
+| [stb_divide](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/stb_divide-1.0.0) | Integer division and modulus that round the same way on every compiler | 1.0.0 |
+| [stb_ds](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/stb_ds-1.0.0) | Typesafe dynamic arrays and hash maps | 1.0.0 |
+| [stb_dxt](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/stb_dxt-1.0.0) | A DXT1 / DXT5 (BC1 / BC3) texture block compressor | 1.0.0 |
+| [stb_easy_font](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/stb_easy_font-1.0.0) | A small bitmap font drawn as quads into a vertex buffer | 1.0.0 |
+| [stb_herringbone_wang_tile](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/stb_herringbone_wang_tile-1.0.0) | Herringbone Wang tile map generation | 1.0.0 |
+| [stb_hexwave](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/stb_hexwave-1.0.0) | band-limited audio waveforms | 1.0.0 |
+| [stb_image](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/stb_image-1.0.0) | An image loader (JPEG, PNG, TGA, BMP, PSD, GIF, HDR, PIC, PNM) | 1.0.0 |
+| [stb_image_write](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/stb_image_write-1.0.0) | An image writer (PNG, BMP, TGA, JPEG, HDR) | 1.0.0 |
+| [stb_include](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/stb_include-1.0.1) | #include directive processing for text files | 1.0.1 |
+| [stb_leakcheck](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/stb_leakcheck-1.0.0) | Allocation tracking that reports the blocks never freed | 1.0.0 |
+| [stb_perlin](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/stb_perlin-1.0.0) | Perlin noise (plain, ridged, fractal, turbulence) | 1.0.0 |
+| [stb_rect_pack](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/stb_rect_pack-1.0.0) | Rectangle packing for texture atlases | 1.0.0 |
+| [stb_truetype](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/stb_truetype-1.0.0) | TrueType / OpenType font parsing and glyph rasterizing | 1.0.0 |
+| [stb_vorbis](https://github.com/tinyBigGAMES/AdamLang-Packages/releases/tag/stb_vorbis-1.0.0) | An Ogg Vorbis audio decoder | 1.0.0 |
+
+</details>
+
 <!-- packages:end -->
 
 ## 🚀 Submitting a package
