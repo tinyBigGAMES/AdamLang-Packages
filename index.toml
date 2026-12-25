@@ -49,6 +49,20 @@ signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download
 hash = "adam-tree-v1:48390388d60ca35a1fd2740b8f146342b25da5b305682eb6e8aa1fa5a17e1067"
 
 [[package]]
+name = "Emerge"
+description = "A mind for any program that chooses again and again: tell it what it can do and how it went, and it learns what works"
+owner = "tinyBigGAMES"
+license = "MPL-2.0 WITH AdditionRef-Adam-Runtime-Exception"
+official = true
+
+[[package.version]]
+version = "1.0.0"
+minimum_adam_version = "0.5.0"
+url = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/Emerge-1.0.0.zip"
+signature = "https://github.com/tinyBigGAMES/AdamLang-Packages/releases/download/incoming/Emerge-1.0.0.zip.minisig"
+hash = "adam-tree-v1:7eccc3088ac2cc4b8d45922576eb26253ed89d6c39355b38e37ee95c273984a3"
+
+[[package]]
 name = "ENet"
 description = "ENet bindings: reliable UDP networking for games, linked statically"
 owner = "tinyBigGAMES"
